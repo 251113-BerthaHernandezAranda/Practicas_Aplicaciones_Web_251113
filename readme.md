@@ -23,7 +23,7 @@ El proyecto está organizado en dos etapas de aprendizaje:
 
 1. **Práctica 02 (`HelloWorld.html`)**: Introducción al lenguaje de marcado HTML5, enfocada en la estructura fundamental del documento `<head>`/`<body>`, alineación de texto y manipulación básica de etiquetas tipográficas.
 
-2. **Práctica 03 (`MiPerfil.html`)**: Aplicación web completa estilo portafolio personal ("Mi Mundo"). Incluye navegación por secciones, integración de iconos vectoriales SVG, componentes tipo tarjeta (cards), efecto Parallax y un carrusel dinámico e interactivo capaz de reproducir audio (`.mp3`), video (`.mp4`) y visualizar documentos (`.pdf`).
+2. **Práctica 03 (`MiPerfil.html`)**: Aplicación web completa estilo portafolio personal ("Mi Mundo"). Incluye navegación por secciones, integración de iconos vectoriales SVG, componentes tipo tarjeta (cards), efecto Parallax y un carrusel dinámico e interactivo capaz de reproducir audio (`.mp3`), video (`.mp4`) y visualizar documentos (`.pdf`). Finalmente se agregan media queries para hacer responsiva la página web.
 
 ---
 

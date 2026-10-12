@@ -256,6 +256,7 @@ blockquote {
 
 .acerca-de-mi-texto {
   font-size: 1.0rem;
+  text-align: justify;
 }
 
 /*=========================================*/
@@ -694,4 +695,157 @@ body.modal-abierto {
   transform: translateY(-2px);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* =================================================== */
+/* REGLAS RESPONSIVAS GENERALES Y MENÚ MÓVIL           */
+/* =================================================== */
+
+/* Botón Hamburguesa oculto en escritorio */
+.nav-toggle {
+  display: none;
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 2rem;
+  cursor: pointer;
+  padding: 5px;
+  z-index: 1001;
+}
+
+/* Grids fluidos (Auto-fit) para cualquier resolución */
+.datos,
+.grid,
+.tres,
+.cuatro,
+.cinco {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  width: 100%;
+}
+
+/* Redes sociales adaptables */
+.redes-sociales {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 15px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.redes-sociales a {
+  min-width: auto;
+}
+
+/* Imágenes responsivas dentro de modales y tarjetas */
+.modal-contenido video,
+.modal-contenido iframe,
+.card img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* =================================================== */
+/* MEDIA QUERIES                                       */
+/* =================================================== */
+
+/* Tablets y Pantallas Medianas (<= 868px) */
+@media (max-width: 868px) {
+  /* Muestra el botón de menú y posiciona el desplegable */
+  .nav-toggle {
+    display: block;
+  }
+
+  nav {
+    height: auto;
+    padding: 12px 5%;
+  }
+
+  nav ul {
+    display: none; 
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    flex-direction: column;
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 20px 0;
+    gap: 15px;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  nav ul.nav-active {
+    display: flex !important;
+  }
+
+  /* Hero / Perfil */
+  #inicio {
+    aspect-ratio: auto;
+    padding: 120px 5% 50px 5%;
+  }
+
+  .hero-card {
+    width: 95%;
+    flex-direction: column;
+    text-align: center;
+    gap: 20px;
+    padding: 25px 20px;
+  }
+
+  .hero-content blockquote {
+    border-left: none;
+    border-top: 3px solid white;
+    padding: 12px 0 0 0;
+    margin: 15px auto;
+  }
+}
+
+/* Dispositivos Móviles Pequeños (<= 600px) */
+@media (max-width: 600px) {
+  /* Desactivar parallax estricto en móviles para evitar parpadeos/deformación */
+  .parallax {
+    background-attachment: scroll;
+    min-height: 30vh;
+  }
+
+  .hero-card h1 {
+    font-size: 1.7rem;
+  }
+
+  .seccion, 
+  .seccion-2, 
+  .seccion-3 {
+    padding: 35px 5%;
+  }
+
+  /* Ajustes del Carrusel en pantalla táctil */
+  .carrusel {
+    max-width: 90%;
+  }
+
+  #anterior {
+    left: -15px;
+  }
+
+  #siguiente {
+    right: -15px;
+  }
+
+  .carrusel-flecha {
+    padding: 10px 8px;
+    font-size: 1.2rem;
+  }
+
+  /* Modales */
+  .modal-planel {
+    width: 95%;
+    padding: 15px;
+  }
+
+  .modal-contenido iframe {
+    height: 50vh;
+  }
 }

@@ -76,4 +76,30 @@ document.addEventListener('keydown', e => {
 const anio = document.getElementById('anio');
 if (anio) anio.textContent = `© ${new Date().getFullYear()} - Mi primera página web`;
 
+
+document.addEventListener('DOMContentLoaded', () => {
+  const navToggle = document.getElementById('nav-toggle');
+  const navList = document.getElementById('nav-list');
+  const menuOptions = document.querySelectorAll('.menu_option a');
+
+  // Alternar apertura y cierre del menú
+  if (navToggle && navList) {
+    navToggle.addEventListener('click', () => {
+      navList.classList.toggle('nav-active');
+    });
+
+    // Cerrar menú al hacer clic en un enlace de navegación
+    menuOptions.forEach(option => {
+      option.addEventListener('click', () => {
+        navList.classList.remove('nav-active');
+      });
+    });
+  }
+
+  // Actualizar automáticamente el año del footer
+  const anioSpan = document.getElementById('anio');
+  if (anioSpan) {
+    anioSpan.textContent = new Date().getFullYear();
+  }
+});
     
