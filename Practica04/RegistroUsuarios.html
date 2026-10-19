@@ -96,8 +96,8 @@
         <input type="reset" value="Limpiar Formulario">
     </form>
 
-    <br><br>
 
+    <h4>Estos son para futuro uso, no son parte del Formulario de Registro de Usuarios.</h4>
     <form><!-- Formulario input que usaremos más adelante -->
         <fieldset>
             <legend>Visualización de Citas por Mes: </legend>
@@ -152,6 +152,7 @@
                     </tr>
                 </table>
             </fieldset>
+
             <fieldset>
                 <legend>Configuraciones de la Interfaz: </legend>
                 <label for="fontColor">Color de la fuente</label>
@@ -159,6 +160,120 @@
                 <br>
                 <label for="backgroundColor">Color de Fondo </label>
                 <input type="color" id="background" value="#CCC">
+            </fieldset>
+
+            <fieldset>
+                <legend>Configuraciones de Mi Cuenta/Perfil: </legend>
+                <label for="userPhoto">Foto de Perfil</label>
+                
+                <input type="file" id="userPhoto" accept="image/*">
+                <br>
+                <input type="image" id="buttonNext" src="assets/images/next.gif" alt="Siguiente" width="50" height="50">
+                <input type="hidden" id="userId" value="25XXXX">
+            </fieldset>
+
+            <fieldset>
+                <legend>Datos Fiscales: </legend>
+                <label for="rfc">Registro Federal de Causantes (RFC): </label>
+                <input type="text" id="rfc" maxlength="13" placeholder="HEABXXXXXXXX">
+                <br>
+                <label for="fiscalSituation">Constancia de Situación Fiscal: </label>
+                <input type="file" id="fiscalSituation" accept=".pdf">
+                <input type="hidden" id="userId" value="25XXXX">
+            </fieldset>
+
+            <fieldset>
+                <legend>Solicitud de Cita: </legend>
+                <label for="dateAppoinment">Fecha de la Cita: </label>
+                <input type="datetime-local" id="dateAppoinment">
+                <br>
+                <label for="descriptionText">Descripción de la Cita: </label>
+                <textarea id="descripctionText"></textarea>
+            </fieldset>
+
+            <fieldset>
+                <legend>Solicitud de Herramientas para Servicio Mecánico: </legend>
+                <label for="resourceCategory">Categoría de recurso: </label>
+                <input type="radio" id="resourceCategory" name="resourceCategory" value="refaccion"> Refacción
+                <input type="radio" id="resourceTool" name="resourceCategory" value="tool"> Herramienta
+                <br>
+                <select>
+                    <optgroup label="Piezas de Motor">
+                        <option value="bujia">Bujía</option>
+                        <option value="filtro_aceite">Filtro de Aceite</option>
+                        <option value="banda_distribucion">Banda de Distribución</option>
+                    </optgroup>
+                    <optgroup label="Piezas de Transmisión">
+                        <option value="disco_embrague">Disco de Embrague</option>
+                        <option value="collarin">Collarín de Embrague</option>
+                        <option value="junta_homocinética">Junta Homocinética</option>
+                        <option value="semieje">Semieje de transmisión</option>
+                    </optgroup>
+                    <optgroup label="Piezas de Suspensión">
+                        <option value="amortiguador">Amortiguador</option>
+                        <option value="rotula">Rótula de suspensión</option>
+                    </optgroup>
+                    <optgroup label="Llaves y Herramientas Especializadas">
+                        <option value="llave_combinada">Llave combinada</option>
+                        <option value="llave_torx">Llave torx</option>
+                        <option value="llave_dinamometrica">Llave dinamométrica</option>
+                        <option value="extractor_poleas">Extractor de poléas</option>
+                        <option value="compresor_resortes">Compresor de resortes</option>
+                        <option value="scanner_obd2">Escáner automotriz OBD-II</option>
+                    </optgroup>
+                </select>
+                <label for="toolQuantity">Cantidad:</label>
+                <input type="number" id="toolQuantity" min="1" max="10">
+                <button id="requestTool">Solicitar Herramienta</button>
+                <br>
+
+                
+                <table border="1">
+                    
+                    <thead>
+                    <tr>
+                        <th >No.</th>
+                        <th >Herramienta</th>
+                        <th >Categoría</th>
+                        <th >Cantidad</th>
+                        <th >Unidad</th>
+                    </tr>
+                    </thead>
+                    <tr>
+                        <td> 1. </td>
+                        <td>Llave combinada</td>
+                        <td>Herramienta manual</td>
+                        <td>4</td>
+                        <td>Piezas</td>
+                    </tr>
+                    <tr>
+                        <td> 2. </td>
+                        <td>Llave dinamométrica</td>
+                        <td>Herramienta especializada</td>
+                        <td>2</td>
+                        <td>Piezas</td>
+                    </tr>
+                    <tr>
+                        <td> 3. </td>
+                        <td>Extractor de poleas</td>
+                        <td>Herramienta especializada</td>
+                        <td>2</td>
+                        <td>Piezas</td>
+                    </tr>
+                    <tr>
+                        <td> 4. </td>
+                        <td>Llave Torx</td>
+                        <td>Herramienta manual</td>
+                        <td>3</td>
+                        <td>Juegos</td>
+                    </tr>
+                    <tr>
+                        <th colspan="3" style="text-align: center;"> Total Unidades </th>
+                        <td>10</td>
+                        <td>-</td>
+                    </tr>
+                </table>
+
             </fieldset>
     </form>
 </main>
