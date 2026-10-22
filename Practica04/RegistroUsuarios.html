@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MecaGest: Formulario de Registro de Nuevos Usuarios - 251113</title>
+    <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
 <header>
@@ -58,6 +59,19 @@
         <label for="horarioContacto">Favor de contactar en el horario: </label>
         <input type="time" id="horarioContactoInicio" placeholder="09:00"> a
         <input type="time" id="horarioContactoFin" placeholder="18:00">
+        <br>
+        <h4>Redes Sociales</h4>
+        <input type="checkbox" id="socialNetworks">
+        <label for="urlFacebook">Facebook: </label>
+        <input type="url" placeholder="http://www.facebook.com/userName">
+        <br>
+        <input type="checkbox" id="socialNetworks">
+        <label for="urlLinkedIn">LinkedIn: </label>
+        <input type="url" placeholder="http://www.linkedin.com/userName">
+        <br>
+        <input type="checkbox" id="socialNetworks">
+        <label for="urlWhatsApp">WhatsApp (Cargar QR): </label>
+        <input type="file" id="whatsAppQR" accept="image/*">
         </fieldset>
 
         <fieldset>
@@ -100,9 +114,16 @@
     <h4>Estos son para futuro uso, no son parte del Formulario de Registro de Usuarios.</h4>
     <form><!-- Formulario input que usaremos más adelante -->
         <fieldset>
-            <legend>Visualización de Citas por Mes: </legend>
-            <label for="mesCitas">Por favor, elige el mes:  </label>
+            <legend>Visualización de Citas por: </legend>
+            <label for="mesCitas">Por favor, elige el filtro:  </label>
+
+            <input type="radio" value="Month" name="appoinmentFilter" id="appointmentByMonth" checked> Mes    
+            <input type="radio" value="Month" name="appoinmentFilter" id="appointmentByWeek" >Semana
+            <br>
             <input type="month">
+            <br>
+            <input type="week" disabled>
+
             <button id="verCitas">Ver Citas</button>
             <br>
             <h4>Las citas programadas para el mes elegido son: </h4>
@@ -160,10 +181,14 @@
                 <br>
                 <label for="backgroundColor">Color de Fondo </label>
                 <input type="color" id="background" value="#CCC">
+                <br>
+                <label for="soundsVolume">Volumen de reproducción de Sonidos</label>
+                <input type="range" id="soundsVolume" min="0" max="100" value="80">
+                <button id="muteSounds">Silenciar Sonidos</button>
             </fieldset>
 
             <fieldset>
-                <legend>Configuraciones de Mi Cuenta/Perfil: </legend>
+                <legend>Configuración de Mi Cuenta/Perfil: </legend>
                 <label for="userPhoto">Foto de Perfil</label>
                 
                 <input type="file" id="userPhoto" accept="image/*">
@@ -187,8 +212,19 @@
                 <label for="dateAppoinment">Fecha de la Cita: </label>
                 <input type="datetime-local" id="dateAppoinment">
                 <br>
+                <label for="locations">Elige la sucursal: </label>
+                <input list="locationsList" placeholder="Busca tu sucursal preferida..."  >
+                <datalist id="locationsList">
+                    <option >Xicotepec, Centro</option>
+                    <option >Xicotepec, El Tabacal</option>
+                    <option >San Isidro, Tierra Negra</option>
+                    <option >Necaxa, Canaditas</option>
+                    <option >Huauchinango, Petrolera 1</option>
+                </datalist>
+                <br>
                 <label for="descriptionText">Descripción de la Cita: </label>
-                <textarea id="descripctionText"></textarea>
+                <textarea id="descriptionText"></textarea>
+                <br>
             </fieldset>
 
             <fieldset>
@@ -226,17 +262,16 @@
                 <input type="number" id="toolQuantity" min="1" max="10">
                 <button id="requestTool">Solicitar Herramienta</button>
                 <br>
-
-                
+                <br>
+                <label >Herramientas para la orden de servicio </label>
                 <table border="1">
-                    
                     <thead>
                     <tr>
-                        <th >No.</th>
-                        <th >Herramienta</th>
-                        <th >Categoría</th>
-                        <th >Cantidad</th>
-                        <th >Unidad</th>
+                        <th scope="col">No.</th>
+                        <th scope="col">Herramienta</th>
+                        <th scope="col">Categoría</th>
+                        <th scope="col">Cantidad</th>
+                        <th scope="col">Unidad</th>
                     </tr>
                     </thead>
                     <tr>
