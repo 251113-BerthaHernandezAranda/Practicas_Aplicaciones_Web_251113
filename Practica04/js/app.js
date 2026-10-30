@@ -27,7 +27,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             if (edad < 0) {
-                contenedorMensaje.textContent = " ⚠️ La fecha ingresada es futura.";
+                contenedorMensaje.textContent = " La fecha ingresada es futura.";
                 contenedorMensaje.style.color = "orange";
             } else if (edad >= 18) {
                 contenedorMensaje.textContent = ` (Edad: ${edad} años - Eres mayor de edad)`;
