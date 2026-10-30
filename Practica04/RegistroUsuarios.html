@@ -1,134 +1,137 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MecaGest: Formulario de Registro de Nuevos Usuarios - 251113</title>
     <link rel="stylesheet" href="css/styles.css" />
 </head>
+
 <body>
-<header>
-    <h1> MecaGest </h1>
-    <h2> Registro de Nuevos Usuarios </h2>
-    <p> Complete los campos para solicitar una cuenta en el sistema. </p>
-</header>
-<main>
-    <form action="" method="">
-        <fieldset>
-            <legend> Datos Personales</legend>
-            <label for="tituloCortesia">Título de Cortesía: </label>
-            <select id="tituloCortesia">
-                <option>Sr.</option>
-                <option>Sra.</option>
-                <option>Srita.</option>
-                <option>Ing.</option>
-                <option>Dr</option>
-                <option>Mtro.</option>
-                <option>Ninguno</option>
-            </select>
-        <br>
-        <label for="nombre">Nombre: </label>
-        <input type="text" id="nombre" placeholder="Bertha" required>
-        <br>
-        <label for="apPaterno">Apellido Paterno: </label>
-        <input type="text" id="apPaterno" placeholder="Hernández" required>
-        <br>
-        <label for="apMaterno">Apellido Materno: </label>
-        <input type="text" id="apMaterno" placeholder="Aranda">
-        <br>
-        <label for="genero">Género: </label>
-        <select id="genero">
-            <option value="F">Femenino</option>
-            <option value="M">Masculino</option>
-            <option value="X">Prefiero no decirlo</option>
-        </select>
-        <br>
-        <label for="fechaNacimiento">Fecha de Nacimiento: </label>
-        <input type="date" id="fechaNacimiento">
-        <br>
-        </fieldset>
+    <header>
+        <h1> MecaGest </h1>
+        <h2> Registro de Nuevos Usuarios </h2>
+        <p> Complete los campos para solicitar una cuenta en el sistema. </p>
+    </header>
+    <main>
+        <form action="" method="">
+            <fieldset>
+                <legend> Datos Personales</legend>
+                <label for="tituloCortesia">Título de Cortesía: </label>
+                <select id="tituloCortesia">
+                    <option>Sr.</option>
+                    <option>Sra.</option>
+                    <option>Srita.</option>
+                    <option>Ing.</option>
+                    <option>Dr</option>
+                    <option>Mtro.</option>
+                    <option>Ninguno</option>
+                </select>
+                <br>
+                <label for="nombre">Nombre: </label>
+                <input type="text" id="nombre" placeholder="Bertha" required>
+                <br>
+                <label for="apPaterno">Apellido Paterno: </label>
+                <input type="text" id="apPaterno" placeholder="Hernández" required>
+                <br>
+                <label for="apMaterno">Apellido Materno: </label>
+                <input type="text" id="apMaterno" placeholder="Aranda">
+                <br>
+                <label for="genero">Género: </label>
+                <select id="genero">
+                    <option value="F">Femenino</option>
+                    <option value="M">Masculino</option>
+                    <option value="X">Prefiero no decirlo</option>
+                </select>
+                <br>
+                <label for="fechaNacimiento">Fecha de Nacimiento: </label>
+                <input type="date" id="fechaNacimiento">
+                <span id="mensajeEdad" style="font-weight: bold;"></span>
+                <br>
+            </fieldset>
 
-        <fieldset>
-        <legend>Datos de Contacto</legend>
-        <label for="email">Correo Electrónico: </label>
-        <input type="email" id="email" placeholder="251113@utxicotepec.edu.mx">
-        <br>
-        <label for="numTelefonico">Número Telefónico: </label>
-        <input type="tel" id="numTelefonico" placeholder="(55)123 456 78 90">
-        <br>
-        <label for="horarioContacto">Favor de contactar en el horario: </label>
-        <input type="time" id="horarioContactoInicio" placeholder="09:00"> a
-        <input type="time" id="horarioContactoFin" placeholder="18:00">
-        <br>
-        <h4>Redes Sociales</h4>
-        <input type="checkbox" id="socialNetworks">
-        <label for="urlFacebook">Facebook: </label>
-        <input type="url" placeholder="http://www.facebook.com/userName">
-        <br>
-        <input type="checkbox" id="socialNetworks">
-        <label for="urlLinkedIn">LinkedIn: </label>
-        <input type="url" placeholder="http://www.linkedin.com/userName">
-        <br>
-        <input type="checkbox" id="socialNetworks">
-        <label for="urlWhatsApp">WhatsApp (Cargar QR): </label>
-        <input type="file" id="whatsAppQR" accept="image/*">
-        </fieldset>
+            <fieldset>
+                <legend>Datos de Contacto</legend>
+                <label for="email">Correo Electrónico: </label>
+                <input type="email" id="email" placeholder="251113@utxicotepec.edu.mx">
+                <br>
+                <label for="numTelefonico">Número Telefónico: </label>
+                <input type="tel" id="numTelefonico" placeholder="(55)123 456 78 90">
+                <br>
+                <label for="horarioContacto">Favor de contactar en el horario: </label>
+                <input type="time" id="horarioContactoInicio" placeholder="09:00"> a
+                <input type="time" id="horarioContactoFin" placeholder="18:00">
+                <br>
+                <h4>Redes Sociales</h4>
+                <input type="checkbox" id="socialNetworks">
+                <label for="urlFacebook">Facebook: </label>
+                <input type="url" placeholder="http://www.facebook.com/userName">
+                <br>
+                <input type="checkbox" id="socialNetworks">
+                <label for="urlLinkedIn">LinkedIn: </label>
+                <input type="url" placeholder="http://www.linkedin.com/userName">
+                <br>
+                <input type="checkbox" id="socialNetworks">
+                <label for="urlWhatsApp">WhatsApp (Cargar QR): </label>
+                <input type="file" id="whatsAppQR" accept="image/*">
+            </fieldset>
 
-        <fieldset>
-        <legend>Datos de Acceso</legend>
-        <label for="usuario">Usuario: </label>
-        <input type="text" id="usuario" placeholder="berthahernandez" required>
-        <br>
-        <label for="contrasena">Contraseña: </label>
-        <input type="password" id="contrasena" placeholder="**********" required>
-        <br>
-        <label for="confirmarContrasena">Confirmar contraseña: </label>
-        <input type="password" id="confirmarContrasena" placeholder="**********" required>
-        </fieldset>
+            <fieldset>
+                <legend>Datos de Acceso</legend>
+                <label for="usuario">Usuario: </label>
+                <input type="text" id="usuario" placeholder="berthahernandez" required>
+                <br>
+                <label for="contrasena">Contraseña: </label>
+                <input type="password" id="contrasena" placeholder="**********" required>
+                <br>
+                <label for="confirmarContrasena">Confirmar contraseña: </label>
+                <input type="password" id="confirmarContrasena" placeholder="**********" required>
+            </fieldset>
 
-        <fieldset>
-        <legend>Datos de Ubicación</legend>
-        <label for="direccion">Dirección: </label>
-        <input type="text" id="direccion" placeholder="Calle, Número, Colonia, Ciudad, Estado, Código Postal">
-        <br>
-        <label for="pais">País: </label>
-        <input type="text" id="pais" placeholder="México">
-        <br>
-        <label for="estado">Estado: </label>
-        <input type="text" id="estado" placeholder="Ciudad de México">
-        <br>
-        <label for="ciudad">Ciudad: </label>
-        <input type="text" id="ciudad" placeholder="Ciudad de México">
-        <br>
-        <label for="codigoPostal">Código Postal: </label>
-        <input type="text" id="codigoPostal" placeholder="01234">
-        </fieldset>
-        <br>
-        <input type="checkbox" id="validado"> Acepto los términos y condiciones del uso de la plataforma MecaGest.
-        <br><br>
-        <input type="submit" value="Enviar Solicitud" disabled>
-        <input type="reset" value="Limpiar Formulario">
-    </form>
-
-
-    <h4>Estos son para futuro uso, no son parte del Formulario de Registro de Usuarios.</h4>
-    <form><!-- Formulario input que usaremos más adelante -->
-        <fieldset>
-            <legend>Visualización de Citas por: </legend>
-            <label for="mesCitas">Por favor, elige el filtro:  </label>
-
-            <input type="radio" value="Month" name="appoinmentFilter" id="appointmentByMonth" checked> Mes    
-            <input type="radio" value="Month" name="appoinmentFilter" id="appointmentByWeek" >Semana
+            <fieldset>
+                <legend>Datos de Ubicación</legend>
+                <label for="direccion">Dirección: </label>
+                <input type="text" id="direccion" placeholder="Calle, Número, Colonia, Ciudad, Estado, Código Postal">
+                <br>
+                <label for="pais">País: </label>
+                <input type="text" id="pais" placeholder="México">
+                <br>
+                <label for="estado">Estado: </label>
+                <input type="text" id="estado" placeholder="Ciudad de México">
+                <br>
+                <label for="ciudad">Ciudad: </label>
+                <input type="text" id="ciudad" placeholder="Ciudad de México">
+                <br>
+                <label for="codigoPostal">Código Postal: </label>
+                <input type="text" id="codigoPostal" placeholder="01234">
+            </fieldset>
             <br>
-            <input type="month">
-            <br>
-            <input type="week" disabled>
+            <input type="checkbox" id="validado"> Acepto los términos y condiciones del uso de la plataforma MecaGest.
+            <br><br>
+            <input type="submit" value="Enviar Solicitud" disabled>
+            <input type="reset" value="Limpiar Formulario">
+        </form>
 
-            <button id="verCitas">Ver Citas</button>
-            <br>
-            <h4>Las citas programadas para el mes elegido son: </h4>
-            <br>
-            <table style="border: 1px solid black">
+
+        <h4>Estos son para futuro uso, no son parte del Formulario de Registro de Usuarios.</h4>
+        <form><!-- Formulario input que usaremos más adelante -->
+            <fieldset>
+                <legend>Visualización de Citas por: </legend>
+                <label for="mesCitas">Por favor, elige el filtro: </label>
+
+                <input type="radio" value="Month" name="appoinmentFilter" id="appointmentByMonth" checked> Mes
+                <input type="radio" value="Month" name="appoinmentFilter" id="appointmentByWeek">Semana
+                <br>
+                <input type="month">
+                <br>
+                <input type="week" disabled>
+
+                <button id="verCitas">Ver Citas</button>
+                <br>
+                <h4>Las citas programadas para el mes elegido son: </h4>
+                <br>
+                <table style="border: 1px solid black">
                     <tr>
                         <th style="border: 1px solid black">No.</th>
                         <th style="border: 1px solid black">Nombre</th>
@@ -138,36 +141,46 @@
                     </tr>
                     <tr>
                         <td style="border: 1px solid black">1.</td>
-                        <td style="border: 1px solid black">Cita de entrega de unidad reparada con el cliente: Mauricio Mejía, Unidad: Volkswagen, Jetta 2020 </td>
-                        <td style="border: 1px solid black">Se realizó un cambio de bujías, la unidad está lista para entrega. </td>
+                        <td style="border: 1px solid black">Cita de entrega de unidad reparada con el cliente: Mauricio
+                            Mejía, Unidad: Volkswagen, Jetta 2020 </td>
+                        <td style="border: 1px solid black">Se realizó un cambio de bujías, la unidad está lista para
+                            entrega. </td>
                         <td style="border: 1px solid black">10 de Octubre de 2026</td>
                         <td style="border: 1px solid black">Atendida</td>
                     </tr>
                     <tr>
                         <td style="border: 1px solid black">2.</td>
-                        <td style="border: 1px solid black">Cita de valoración con el cliente: Bertha Hdz Aranda, Unidad: Renault, Duster 2022 </td>
-                        <td style="border: 1px solid black">El cliente solicita una revisión del cuerpo de aceleración de la unidad para posible mantenimiento correctivo. </td>
+                        <td style="border: 1px solid black">Cita de valoración con el cliente: Bertha Hdz Aranda,
+                            Unidad: Renault, Duster 2022 </td>
+                        <td style="border: 1px solid black">El cliente solicita una revisión del cuerpo de aceleración
+                            de la unidad para posible mantenimiento correctivo. </td>
                         <td style="border: 1px solid black">16 de Octubre de 2026</td>
                         <td style="border: 1px solid black">Programada</td>
                     </tr>
                     <tr>
                         <td style="border: 1px solid black">3.</td>
-                        <td style="border: 1px solid black">Cita de valoración con el cliente: Mauricio Mejía, Unidad: Volkswagen, Jetta 2020 </td>
-                        <td style="border: 1px solid black">A la unidad se le hicieron cambio de bujías, pero el cliente reporta un sonido extraño. </td>
+                        <td style="border: 1px solid black">Cita de valoración con el cliente: Mauricio Mejía, Unidad:
+                            Volkswagen, Jetta 2020 </td>
+                        <td style="border: 1px solid black">A la unidad se le hicieron cambio de bujías, pero el cliente
+                            reporta un sonido extraño. </td>
                         <td style="border: 1px solid black">17 de Octubre de 2026</td>
                         <td style="border: 1px solid black">Programada</td>
                     </tr>
                     <tr>
                         <td style="border: 1px solid black">4.</td>
-                        <td style="border: 1px solid black">Cita de valoración con la cliente: Alejandra Romero, Unidad: Toyota, Hilux 2012 </td>
-                        <td style="border: 1px solid black">El cliente solicita una revisión del cuerpo de aceleración de la unidad para posible mantenimiento correctivo. </td>
+                        <td style="border: 1px solid black">Cita de valoración con la cliente: Alejandra Romero, Unidad:
+                            Toyota, Hilux 2012 </td>
+                        <td style="border: 1px solid black">El cliente solicita una revisión del cuerpo de aceleración
+                            de la unidad para posible mantenimiento correctivo. </td>
                         <td style="border: 1px solid black">16 de Octubre de 2026</td>
                         <td style="border: 1px solid black">Cancelada</td>
                     </tr>
                     <tr>
                         <td style="border: 1px solid black">5.</td>
-                        <td style="border: 1px solid black">Cita de valoración con la cliente: Alejandra Romero, Unidad: Toyota, Hilux 2012 </td>
-                        <td style="border: 1px solid black">El cliente solicita una revisión del cuerpo de aceleración de la unidad para posible mantenimiento correctivo. </td>
+                        <td style="border: 1px solid black">Cita de valoración con la cliente: Alejandra Romero, Unidad:
+                            Toyota, Hilux 2012 </td>
+                        <td style="border: 1px solid black">El cliente solicita una revisión del cuerpo de aceleración
+                            de la unidad para posible mantenimiento correctivo. </td>
                         <td style="border: 1px solid black">20 de Octubre de 2026</td>
                         <td style="border: 1px solid black">Reprogramada</td>
                     </tr>
@@ -190,7 +203,7 @@
             <fieldset>
                 <legend>Configuración de Mi Cuenta/Perfil: </legend>
                 <label for="userPhoto">Foto de Perfil</label>
-                
+
                 <input type="file" id="userPhoto" accept="image/*">
                 <br>
                 <input type="image" id="buttonNext" src="assets/images/next.gif" alt="Siguiente" width="50" height="50">
@@ -213,13 +226,13 @@
                 <input type="datetime-local" id="dateAppoinment">
                 <br>
                 <label for="locations">Elige la sucursal: </label>
-                <input list="locationsList" placeholder="Busca tu sucursal preferida..."  >
+                <input list="locationsList" placeholder="Busca tu sucursal preferida...">
                 <datalist id="locationsList">
-                    <option >Xicotepec, Centro</option>
-                    <option >Xicotepec, El Tabacal</option>
-                    <option >San Isidro, Tierra Negra</option>
-                    <option >Necaxa, Canaditas</option>
-                    <option >Huauchinango, Petrolera 1</option>
+                    <option>Xicotepec, Centro</option>
+                    <option>Xicotepec, El Tabacal</option>
+                    <option>San Isidro, Tierra Negra</option>
+                    <option>Necaxa, Canaditas</option>
+                    <option>Huauchinango, Petrolera 1</option>
                 </datalist>
                 <br>
                 <label for="descriptionText">Descripción de la Cita: </label>
@@ -263,16 +276,16 @@
                 <button id="requestTool">Solicitar Herramienta</button>
                 <br>
                 <br>
-                <label >Herramientas para la orden de servicio </label>
+                <label>Herramientas para la orden de servicio </label>
                 <table border="1">
                     <thead>
-                    <tr>
-                        <th scope="col">No.</th>
-                        <th scope="col">Herramienta</th>
-                        <th scope="col">Categoría</th>
-                        <th scope="col">Cantidad</th>
-                        <th scope="col">Unidad</th>
-                    </tr>
+                        <tr>
+                            <th scope="col">No.</th>
+                            <th scope="col">Herramienta</th>
+                            <th scope="col">Categoría</th>
+                            <th scope="col">Cantidad</th>
+                            <th scope="col">Unidad</th>
+                        </tr>
                     </thead>
                     <tr>
                         <td> 1. </td>
@@ -310,7 +323,9 @@
                 </table>
 
             </fieldset>
-    </form>
-</main>
+        </form>
+    </main>
+    <script src="./js/app.js"></script>
 </body>
+
 </html>
