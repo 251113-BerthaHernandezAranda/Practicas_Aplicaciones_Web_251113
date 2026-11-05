@@ -6,324 +6,685 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MecaGest: Formulario de Registro de Nuevos Usuarios - 251113</title>
     <link rel="stylesheet" href="css/styles.css" />
-    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet"/>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet" />
 </head>
 
 <body>
-    <header>
-        <h1> MecaGest </h1>
-        <h2> Registro de Nuevos Usuarios </h2>
-        <p> Complete los campos para solicitar una cuenta en el sistema. </p>
+    <header class="main-header">
+        <div class="top-bar">
+            <div class="top-bar-left">
+                <span class="dot"></span> Soft4CDev / Sistema Gestor de Talleres Mecánicos
+            </div>
+            <div class="top-bar-right">
+                MecaGest
+            </div>
+        </div>
+
+        <div class="header-container">
+            <div class="header-info">
+                <span class="subtitle-tag"><span class="line">—</span> PLATAFORMA DE GESTIÓN AUTOMOTRIZ</span>
+                <!--<h1 class="brand-title">MecaGest <span class="brand-highlight">Desktop</span></h1>-->
+                <h1 class="brand-title">MecaGest</h1>
+                <h2 class="section-title">Registro de nuevos usuarios</h2>
+                <p class="header-desc">
+                    Complete los campos para solicitar una cuenta en el sistema.
+                </p>
+                <div class="header-badges">
+                    <span class="badge">HTML5 semántico</span>
+                    <span class="badge">CSS puro</span>
+                    <span class="badge">JavaScript - Práctica 04</span>
+                </div>
+            </div>
+
+            <div class="header-card">
+                <div class="logo-box">
+                    <div class="icon-wrapper">
+                        <i class="ri-car-fill icon-car"></i>
+                        <i class="ri-settings-4-fill icon-gear"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h3>SGTM</h3>
+                        <span>SOFT4CDEV</span>
+                    </div>
+                </div>
+            </div>
+        </div>
     </header>
+
     <main>
-        <form action="" method="">
-            <fieldset>
-                <legend> Datos Personales</legend>
-                <label for="tituloCortesia">Título de Cortesía: </label>
-                <select id="tituloCortesia">
-                    <option>Sr.</option>
-                    <option>Sra.</option>
-                    <option>Srita.</option>
-                    <option>Ing.</option>
-                    <option>Dr</option>
-                    <option>Mtro.</option>
-                    <option>Ninguno</option>
-                </select>
-                <br>
-                <label for="nombre">Nombre: </label>
-                <input type="text" id="nombre" placeholder="Bertha" required>
-                <br>
-                <label for="apPaterno">Apellido Paterno: </label>
-                <input type="text" id="apPaterno" placeholder="Hernández" required>
-                <br>
-                <label for="apMaterno">Apellido Materno: </label>
-                <input type="text" id="apMaterno" placeholder="Aranda">
-                <br>
-                <label for="genero">Género: </label>
-                <select id="genero">
-                    <option value="F">Femenino</option>
-                    <option value="M">Masculino</option>
-                    <option value="X">Prefiero no decirlo</option>
-                </select>
-                <br>
-                <label for="fechaNacimiento">Fecha de Nacimiento: </label>
-                <input type="date" id="fechaNacimiento">
-                <span id="mensajeEdad" style="font-weight: bold;"></span>
-                <br>
+        <!-- Alerta superior que se muestra si hay errores -->
+        <div id="alertBanner" class="alert-banner" style="display: none;">
+            <i class="ri-alert-line"></i> Completa los campos obligatorios antes de continuar.
+        </div>
+
+        <form id="registroForm" action="" method="" novalidate>
+            <!-- DATOS PERSONALES -->
+            <fieldset class="form-grid">
+                <legend>Datos Personales</legend>
+
+                <div class="form-group">
+                    <label for="tituloCortesia">Título de Cortesía:</label>
+                    <div class="input-wrapper">
+                        <i class="ri-user-shared-line input-icon"></i>
+                        <select id="tituloCortesia">
+                            <option value="">Selecciona una opción</option>
+                            <option>Sr.</option>
+                            <option>Sra.</option>
+                            <option>Srita.</option>
+                            <option>Ing.</option>
+                            <option>Dr.</option>
+                            <option>Mtro.</option>
+                            <option>Ninguno</option>
+                        </select>
+                    </div>
+                    <span class="error-message">Este campo es obligatorio.</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="nombre">Nombre <span class="required-star">*</span></label>
+                    <div class="input-wrapper">
+                        <i class="ri-user-3-line input-icon"></i>
+                        <input type="text" id="nombre" placeholder="Bertha" required>
+                    </div>
+                    <span class="error-message">Este campo es obligatorio.</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="apPaterno">Apellido Paterno <span class="required-star">*</span></label>
+                    <div class="input-wrapper">
+                        <i class="ri-user-line input-icon"></i>
+                        <input type="text" id="apPaterno" placeholder="Hernández" required>
+                    </div>
+                    <span class="error-message">Este campo es obligatorio.</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="apMaterno">Apellido Materno</label>
+                    <div class="input-wrapper">
+                        <i class="ri-user-line input-icon"></i>
+                        <input type="text" id="apMaterno" placeholder="Aranda">
+                    </div>
+                    <span class="error-message">Este campo es obligatorio.</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="genero">Género</label>
+                    <div class="input-wrapper">
+                        <i class="ri-genderless-line input-icon"></i>
+                        <select id="genero">
+                            <option value="">Selecciona una opción</option>
+                            <option value="F">Femenino</option>
+                            <option value="M">Masculino</option>
+                            <option value="X">Prefiero no decirlo</option>
+                        </select>
+                    </div>
+                    <span class="error-message">Este campo es obligatorio.</span>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="fechaNacimiento">Fecha de Nacimiento</label>
+                    <div class="input-wrapper">
+                        <i class="ri-calendar-line input-icon"></i>
+                        <input type="date" id="fechaNacimiento">
+                    </div>
+                    <span class="error-message">Este campo es obligatorio.</span>
+                    <div id="mensajeEdadBox" class="info-box">
+                        Selecciona una fecha para calcular tu edad.
+                    </div>
+                </div>
             </fieldset>
 
-            <fieldset>
+            <!-- DATOS DE CONTACTO -->
+            <fieldset class="form-grid">
                 <legend>Datos de Contacto</legend>
-                <label for="email">Correo Electrónico: </label>
-                <input type="email" id="email" placeholder="251113@utxicotepec.edu.mx">
-                <br>
-                <label for="numTelefonico">Número Telefónico: </label>
-                <input type="tel" id="numTelefonico" placeholder="(55)123 456 78 90">
-                <br>
-                <label for="horarioContacto">Favor de contactar en el horario: </label>
-                <input type="time" id="horarioContactoInicio" placeholder="09:00"> a
-                <input type="time" id="horarioContactoFin" placeholder="18:00">
-                <br>
-                <h4>Redes Sociales</h4>
-                <input type="checkbox" id="socialNetworks">
-                <label for="urlFacebook">Facebook: </label>
-                <input type="url" placeholder="http://www.facebook.com/userName">
-                <br>
-                <input type="checkbox" id="socialNetworks">
-                <label for="urlLinkedIn">LinkedIn: </label>
-                <input type="url" placeholder="http://www.linkedin.com/userName">
-                <br>
-                <input type="checkbox" id="socialNetworks">
-                <label for="urlWhatsApp">WhatsApp (Cargar QR): </label>
-                <input type="file" id="whatsAppQR" accept="image/*">
+
+                <!-- Fila 1: Correo y Teléfono -->
+                <div class="form-group">
+                    <label for="email">Correo electrónico</label>
+                    <div class="input-wrapper">
+                        <i class="ri-mail-line input-icon"></i>
+                        <input type="email" id="email" placeholder="pablo.es@gmail.com">
+                    </div>
+                    <span class="error-message">Este campo es obligatorio.</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="numTelefonico">Número telefónico</label>
+                    <div class="input-wrapper">
+                        <i class="ri-phone-line input-icon"></i>
+                        <input type="tel" id="numTelefonico" placeholder="776 108 26 15">
+                    </div>
+                    <span class="error-message">Este campo es obligatorio.</span>
+                </div>
+
+                <!-- Fila 2: Horario preferido de contacto -->
+                <div class="form-group full-width">
+                    <label class="section-sublabel">Horario preferido de contacto</label>
+                    <div class="time-range-grid">
+                        <div class="form-group">
+                            <label for="horarioContactoInicio" class="sub-label">Desde</label>
+                            <div class="input-wrapper">
+                                <i class="ri-time-line input-icon"></i>
+                                <input type="time" id="horarioContactoInicio" value="15:00">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="horarioContactoFin" class="sub-label">Hasta</label>
+                            <div class="input-wrapper">
+                                <i class="ri-time-line input-icon"></i>
+                                <input type="time" id="horarioContactoFin" value="19:00">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fila 3: Redes sociales y mensajería + Vista Previa -->
+                <div class="form-group full-width">
+                    <label class="section-sublabel">Redes sociales y mensajería</label>
+                </div>
+
+                <div class="social-section-grid full-width">
+                    <!-- Columna Izquierda: Redes Sociales -->
+                    <div class="social-inputs-col">
+                        <!-- Facebook -->
+                        <div class="social-row">
+                            <div class="social-check">
+                                <input type="checkbox" id="checkFacebook">
+                                <label for="checkFacebook">Facebook</label>
+                            </div>
+                            <div class="input-wrapper flex-grow">
+                                <i class="ri-facebook-circle-line input-icon"></i>
+                                <input type="url" id="urlFacebook" placeholder="https://facebook.com/usuario">
+                            </div>
+                        </div>
+
+                        <!-- LinkedIn -->
+                        <div class="social-row">
+                            <div class="social-check">
+                                <input type="checkbox" id="checkLinkedIn">
+                                <label for="checkLinkedIn">LinkedIn</label>
+                            </div>
+                            <div class="input-wrapper flex-grow">
+                                <i class="ri-linkedin-box-line input-icon"></i>
+                                <input type="url" id="urlLinkedIn" placeholder="https://linkedin.com/in/usuario">
+                            </div>
+                        </div>
+
+                        <!-- WhatsApp -->
+                        <div class="social-row align-start">
+                            <div class="social-check">
+                                <input type="checkbox" id="checkWhatsApp">
+                                <label for="checkWhatsApp">WhatsApp</label>
+                            </div>
+                            <div class="qr-upload-group flex-grow">
+                                <label class="sub-label">Adjuntar QR</label>
+                                <div class="file-custom-container">
+                                    <input type="file" id="whatsAppQR" accept="image/*">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Columna Derecha: Tarjeta de Vista Previa de WhatsApp -->
+                    <div class="whatsapp-preview-card">
+                        <div class="preview-header">
+                            <span class="preview-badge-icon"><i class="ri-layout-grid-fill"></i></span>
+                            <strong class="preview-title">Vista previa de WhatsApp</strong>
+                        </div>
+                        <p class="preview-description">Selecciona un archivo de imagen para visualizar tu código QR.</p>
+
+                        <div class="preview-box" id="previewBox">
+                            <i class="ri-image-add-line placeholder-icon" id="previewIcon"></i>
+                            <span id="previewText">Ningún archivo seleccionado</span>
+                            <img id="previewImg" src="" alt="Vista previa del QR" style="display: none;">
+                        </div>
+
+                        <span class="preview-footer-note">Solo vista previa local; no se envía al servidor.</span>
+                    </div>
+                </div>
             </fieldset>
 
-            <fieldset>
+            <!-- DATOS DE ACCESO -->
+            <fieldset class="form-grid">
                 <legend>Datos de Acceso</legend>
-                <label for="usuario">Usuario: </label>
-                <input type="text" id="usuario" placeholder="berthahernandez" required>
-                <br>
-                <label for="contrasena">Contraseña: </label>
-                <input type="password" id="contrasena" placeholder="**********" required>
-                <br>
-                <label for="confirmarContrasena">Confirmar contraseña: </label>
-                <input type="password" id="confirmarContrasena" placeholder="**********" required>
+
+                <div class="form-group">
+                    <label for="usuario">Usuario <span class="required-star">*</span></label>
+                    <div class="input-wrapper">
+                        <i class="ri-user-settings-line input-icon"></i>
+                        <input type="text" id="usuario" placeholder="berthahernandez" required>
+                    </div>
+                    <span class="error-message">Este campo es obligatorio.</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="contrasena">Contraseña <span class="required-star">*</span></label>
+                    <div class="input-wrapper">
+                        <i class="ri-lock-line input-icon"></i>
+                        <input type="password" id="contrasena" placeholder="**********" required>
+                    </div>
+                    <span class="error-message">Este campo es obligatorio.</span>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="confirmarContrasena">Confirmar contraseña <span class="required-star">*</span></label>
+                    <div class="input-wrapper">
+                        <i class="ri-lock-password-line input-icon"></i>
+                        <input type="password" id="confirmarContrasena" placeholder="**********" required>
+                    </div>
+                    <span class="error-message">Este campo es obligatorio.</span>
+                </div>
             </fieldset>
 
-            <fieldset>
+            <!-- DATOS DE UBICACIÓN -->
+            <fieldset class="form-grid">
                 <legend>Datos de Ubicación</legend>
-                <label for="direccion">Dirección: </label>
-                <input type="text" id="direccion" placeholder="Calle, Número, Colonia, Ciudad, Estado, Código Postal">
-                <br>
-                <label for="pais">País: </label>
-                <input type="text" id="pais" placeholder="México">
-                <br>
-                <label for="estado">Estado: </label>
-                <input type="text" id="estado" placeholder="Ciudad de México">
-                <br>
-                <label for="ciudad">Ciudad: </label>
-                <input type="text" id="ciudad" placeholder="Ciudad de México">
-                <br>
-                <label for="codigoPostal">Código Postal: </label>
-                <input type="text" id="codigoPostal" placeholder="01234">
+
+                <div class="form-group full-width">
+                    <label for="direccion">Dirección</label>
+                    <div class="input-wrapper">
+                        <i class="ri-map-pin-line input-icon"></i>
+                        <input type="text" id="direccion" placeholder="Calle, Número, Colonia">
+                    </div>
+                    <span class="error-message">Este campo es obligatorio.</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="pais">País</label>
+                    <div class="input-wrapper">
+                        <i class="ri-earth-line input-icon"></i>
+                        <input type="text" id="pais" placeholder="México">
+                    </div>
+                    <span class="error-message">Este campo es obligatorio.</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="estado">Estado</label>
+                    <div class="input-wrapper">
+                        <i class="ri-building-4-line input-icon"></i>
+                        <input type="text" id="estado" placeholder="Ciudad de México">
+                    </div>
+                    <span class="error-message">Este campo es obligatorio.</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="ciudad">Ciudad</label>
+                    <div class="input-wrapper">
+                        <i class="ri-community-line input-icon"></i>
+                        <input type="text" id="ciudad" placeholder="Ciudad de México">
+                    </div>
+                    <span class="error-message">Este campo es obligatorio.</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="codigoPostal">Código Postal</label>
+                    <div class="input-wrapper">
+                        <i class="ri-pushpin-line input-icon"></i>
+                        <input type="text" id="codigoPostal" placeholder="01234">
+                    </div>
+                    <span class="error-message">Este campo es obligatorio.</span>
+                </div>
             </fieldset>
-            <br>
-            <input type="checkbox" id="validado"> Acepto los términos y condiciones del uso de la plataforma MecaGest.
-            <br><br>
-            <input type="submit" value="Enviar Solicitud" disabled>
-            <input type="reset" value="Limpiar Formulario">
+
+            <div class="terms-container">
+                <input type="checkbox" id="validado">
+                <label for="validado" class="inline-label">Acepto los términos y condiciones del uso de la plataforma
+                    MecaGest.</label>
+            </div>
+
+            <div class="buttons-container">
+                <input type="submit" id="btnSubmit" value="Enviar Solicitud" disabled>
+                <input type="reset" id="btnReset" value="Limpiar Formulario">
+            </div>
         </form>
 
 
-        <h4>Estos son para futuro uso, no son parte del Formulario de Registro de Usuarios.</h4>
-        <form><!-- Formulario input que usaremos más adelante -->
-            <fieldset>
-                <legend>Visualización de Citas por: </legend>
-                <label for="mesCitas">Por favor, elige el filtro: </label>
+        <div class="info-section-title">
+            <h4><i class="ri-information-line"></i> Estos son para futuro uso, no son parte del Formulario de Registro
+                de Usuarios.</h4>
+        </div>
 
-                <input type="radio" value="Month" name="appoinmentFilter" id="appointmentByMonth" checked> Mes
-                <input type="radio" value="Month" name="appoinmentFilter" id="appointmentByWeek">Semana
-                <br>
-                <input type="month">
-                <br>
-                <input type="week" disabled>
+        <form id="secundarioForm" action="" method="" novalidate>
 
-                <button id="verCitas">Ver Citas</button>
-                <br>
-                <h4>Las citas programadas para el mes elegido son: </h4>
-                <br>
-                <table style="border: 1px solid black">
-                    <tr>
-                        <th style="border: 1px solid black">No.</th>
-                        <th style="border: 1px solid black">Nombre</th>
-                        <th style="border: 1px solid black">Descripción</th>
-                        <th style="border: 1px solid black">Fecha Programada</th>
-                        <th style="border: 1px solid black">Estatus Actual</th>
-                    </tr>
-                    <tr>
-                        <td style="border: 1px solid black">1.</td>
-                        <td style="border: 1px solid black">Cita de entrega de unidad reparada con el cliente: Mauricio
-                            Mejía, Unidad: Volkswagen, Jetta 2020 </td>
-                        <td style="border: 1px solid black">Se realizó un cambio de bujías, la unidad está lista para
-                            entrega. </td>
-                        <td style="border: 1px solid black">10 de Octubre de 2026</td>
-                        <td style="border: 1px solid black">Atendida</td>
-                    </tr>
-                    <tr>
-                        <td style="border: 1px solid black">2.</td>
-                        <td style="border: 1px solid black">Cita de valoración con el cliente: Bertha Hdz Aranda,
-                            Unidad: Renault, Duster 2022 </td>
-                        <td style="border: 1px solid black">El cliente solicita una revisión del cuerpo de aceleración
-                            de la unidad para posible mantenimiento correctivo. </td>
-                        <td style="border: 1px solid black">16 de Octubre de 2026</td>
-                        <td style="border: 1px solid black">Programada</td>
-                    </tr>
-                    <tr>
-                        <td style="border: 1px solid black">3.</td>
-                        <td style="border: 1px solid black">Cita de valoración con el cliente: Mauricio Mejía, Unidad:
-                            Volkswagen, Jetta 2020 </td>
-                        <td style="border: 1px solid black">A la unidad se le hicieron cambio de bujías, pero el cliente
-                            reporta un sonido extraño. </td>
-                        <td style="border: 1px solid black">17 de Octubre de 2026</td>
-                        <td style="border: 1px solid black">Programada</td>
-                    </tr>
-                    <tr>
-                        <td style="border: 1px solid black">4.</td>
-                        <td style="border: 1px solid black">Cita de valoración con la cliente: Alejandra Romero, Unidad:
-                            Toyota, Hilux 2012 </td>
-                        <td style="border: 1px solid black">El cliente solicita una revisión del cuerpo de aceleración
-                            de la unidad para posible mantenimiento correctivo. </td>
-                        <td style="border: 1px solid black">16 de Octubre de 2026</td>
-                        <td style="border: 1px solid black">Cancelada</td>
-                    </tr>
-                    <tr>
-                        <td style="border: 1px solid black">5.</td>
-                        <td style="border: 1px solid black">Cita de valoración con la cliente: Alejandra Romero, Unidad:
-                            Toyota, Hilux 2012 </td>
-                        <td style="border: 1px solid black">El cliente solicita una revisión del cuerpo de aceleración
-                            de la unidad para posible mantenimiento correctivo. </td>
-                        <td style="border: 1px solid black">20 de Octubre de 2026</td>
-                        <td style="border: 1px solid black">Reprogramada</td>
-                    </tr>
-                </table>
+            <!-- 1. VISUALIZACIÓN DE CITAS -->
+            <fieldset class="form-grid">
+                <legend>Visualización de Citas por:</legend>
+
+                <div class="form-group full-width">
+                    <label>Por favor, elige el filtro:</label>
+                    <div class="radio-group-inline">
+                        <label class="radio-option">
+                            <input type="radio" value="Month" name="appoinmentFilter" id="appointmentByMonth" checked>
+                            <span>Mes</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" value="Week" name="appoinmentFilter" id="appointmentByWeek">
+                            <span>Semana</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="filtroMes">Seleccionar Mes:</label>
+                    <div class="input-wrapper">
+                        <i class="ri-calendar-event-line input-icon"></i>
+                        <input type="month" id="filtroMes">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="filtroSemana">Seleccionar Semana:</label>
+                    <div class="input-wrapper disabled-wrapper">
+                        <i class="ri-calendar-check-line input-icon"></i>
+                        <input type="week" id="filtroSemana" disabled>
+                    </div>
+                </div>
+
+                <div class="form-group full-width">
+                    <button type="button" id="verCitas" class="btn-action">
+                        <i class="ri-search-eye-line"></i> Ver Citas
+                    </button>
+                </div>
+
+                <div class="form-group full-width">
+                    <h4 class="sub-table-title">Las citas programadas para el mes elegido son:</h4>
+                    <div class="table-container">
+                        <table class="custom-table">
+                            <thead>
+                                <tr>
+                                    <th>No.</th>
+                                    <th>Nombre</th>
+                                    <th>Descripción</th>
+                                    <th>Fecha Programada</th>
+                                    <th>Estatus Actual</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1.</td>
+                                    <td>Cita de entrega de unidad reparada con el cliente: Mauricio Mejía, Unidad:
+                                        Volkswagen, Jetta 2020</td>
+                                    <td>Se realizó un cambio de bujías, la unidad está lista para entrega.</td>
+                                    <td>10 de Octubre de 2026</td>
+                                    <td><span class="status-badge status-done">Atendida</span></td>
+                                </tr>
+                                <tr>
+                                    <td>2.</td>
+                                    <td>Cita de valoración con el cliente: Bertha Hdz Aranda, Unidad: Renault, Duster
+                                        2022</td>
+                                    <td>El cliente solicita una revisión del cuerpo de aceleración para posible
+                                        mantenimiento correctivo.</td>
+                                    <td>16 de Octubre de 2026</td>
+                                    <td><span class="status-badge status-pending">Programada</span></td>
+                                </tr>
+                                <tr>
+                                    <td>3.</td>
+                                    <td>Cita de valoración con el cliente: Mauricio Mejía, Unidad: Volkswagen, Jetta
+                                        2020</td>
+                                    <td>A la unidad se le hicieron cambio de bujías, pero el cliente reporta un sonido
+                                        extraño.</td>
+                                    <td>17 de Octubre de 2026</td>
+                                    <td><span class="status-badge status-pending">Programada</span></td>
+                                </tr>
+                                <tr>
+                                    <td>4.</td>
+                                    <td>Cita de valoración con la cliente: Alejandra Romero, Unidad: Toyota, Hilux 2012
+                                    </td>
+                                    <td>El cliente solicita una revisión del cuerpo de aceleración para posible
+                                        mantenimiento correctivo.</td>
+                                    <td>16 de Octubre de 2026</td>
+                                    <td><span class="status-badge status-canceled">Cancelada</span></td>
+                                </tr>
+                                <tr>
+                                    <td>5.</td>
+                                    <td>Cita de valoración con la cliente: Alejandra Romero, Unidad: Toyota, Hilux 2012
+                                    </td>
+                                    <td>El cliente solicita una revisión del cuerpo de aceleración para posible
+                                        mantenimiento correctivo.</td>
+                                    <td>20 de Octubre de 2026</td>
+                                    <td><span class="status-badge status-rescheduled">Reprogramada</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
             </fieldset>
 
-            <fieldset>
-                <legend>Configuraciones de la Interfaz: </legend>
-                <label for="fontColor">Color de la fuente</label>
-                <input type="color" id="fontColor">
-                <br>
-                <label for="backgroundColor">Color de Fondo </label>
-                <input type="color" id="background" value="#CCCCCC">
-                <br>
-                <label for="soundsVolume">Volumen de reproducción de Sonidos</label>
-                <input type="range" id="soundsVolume" min="0" max="100" value="80">
-                <button id="muteSounds">Silenciar Sonidos</button>
+            <!-- 2. CONFIGURACIONES DE LA INTERFAZ -->
+            <fieldset class="form-grid">
+                <legend>Configuraciones de la Interfaz:</legend>
+
+                <div class="form-group">
+                    <label for="fontColor">Color de la fuente</label>
+                    <div class="input-wrapper color-wrapper">
+                        <i class="ri-palette-line input-icon"></i>
+                        <input type="color" id="fontColor" value="#020d3d">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="background">Color de Fondo</label>
+                    <div class="input-wrapper color-wrapper">
+                        <i class="ri-contrast-2-line input-icon"></i>
+                        <input type="color" id="background" value="#CCCCCC">
+                    </div>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="soundsVolume">Volumen de reproducción de Sonidos</label>
+                    <div class="range-container">
+                        <i class="ri-volume-down-line input-icon"></i>
+                        <input type="range" id="soundsVolume" min="0" max="100" value="80">
+                        <i class="ri-volume-up-line input-icon"></i>
+                        <button type="button" id="muteSounds" class="btn-secondary">
+                            <i class="ri-volume-mute-line"></i> Silenciar Sonidos
+                        </button>
+                    </div>
+                </div>
             </fieldset>
 
-            <fieldset>
-                <legend>Configuración de Mi Cuenta/Perfil: </legend>
-                <label for="userPhoto">Foto de Perfil</label>
+            <!-- 3. CONFIGURACIÓN DE MI CUENTA/PERFIL -->
+            <fieldset class="form-grid">
+                <legend>Configuración de Mi Cuenta/Perfil:</legend>
 
-                <input type="file" id="userPhoto" accept="image/*">
-                <br>
-                <input type="image" id="buttonNext" src="assets/images/next.gif" alt="Siguiente" width="50" height="50">
-                <input type="hidden" id="userId" value="25XXXX">
+                <div class="form-group">
+                    <label for="userPhoto">Foto de Perfil</label>
+                    <div class="input-wrapper">
+                        <i class="ri-image-add-line input-icon"></i>
+                        <input type="file" id="userPhoto" accept="image/*">
+                    </div>
+                </div>
+
+                <div class="form-group image-button-group">
+                    <label>Navegación</label>
+                    <div class="next-btn-wrapper">
+                        <input type="image" id="buttonNext" src="assets/images/next.gif" alt="Siguiente" width="45"
+                            height="45">
+                        <span>Continuar</span>
+                    </div>
+                    <input type="hidden" id="userIdPerfil" value="25XXXX">
+                </div>
             </fieldset>
 
-            <fieldset>
-                <legend>Datos Fiscales: </legend>
-                <label for="rfc">Registro Federal de Causantes (RFC): </label>
-                <input type="text" id="rfc" maxlength="13" placeholder="HEABXXXXXXXX">
-                <br>
-                <label for="fiscalSituation">Constancia de Situación Fiscal: </label>
-                <input type="file" id="fiscalSituation" accept=".pdf">
-                <input type="hidden" id="userId" value="25XXXX">
+            <!-- 4. DATOS FISCALES -->
+            <fieldset class="form-grid">
+                <legend>Datos Fiscales:</legend>
+
+                <div class="form-group">
+                    <label for="rfc">Registro Federal de Causantes (RFC):</label>
+                    <div class="input-wrapper">
+                        <i class="ri-file-paper-2-line input-icon"></i>
+                        <input type="text" id="rfc" maxlength="13" placeholder="HEABXXXXXXXX">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="fiscalSituation">Constancia de Situación Fiscal:</label>
+                    <div class="input-wrapper">
+                        <i class="ri-file-pdf-2-line input-icon"></i>
+                        <input type="file" id="fiscalSituation" accept=".pdf">
+                    </div>
+                    <input type="hidden" id="userIdFiscal" value="25XXXX">
+                </div>
             </fieldset>
 
-            <fieldset>
-                <legend>Solicitud de Cita: </legend>
-                <label for="dateAppoinment">Fecha de la Cita: </label>
-                <input type="datetime-local" id="dateAppoinment">
-                <br>
-                <label for="locations">Elige la sucursal: </label>
-                <input list="locationsList" placeholder="Busca tu sucursal preferida...">
-                <datalist id="locationsList">
-                    <option>Xicotepec, Centro</option>
-                    <option>Xicotepec, El Tabacal</option>
-                    <option>San Isidro, Tierra Negra</option>
-                    <option>Necaxa, Canaditas</option>
-                    <option>Huauchinango, Petrolera 1</option>
-                </datalist>
-                <br>
-                <label for="descriptionText">Descripción de la Cita: </label>
-                <textarea id="descriptionText"></textarea>
-                <br>
+            <!-- 5. SOLICITUD DE CITA -->
+            <fieldset class="form-grid">
+                <legend>Solicitud de Cita:</legend>
+
+                <div class="form-group">
+                    <label for="dateAppoinment">Fecha de la Cita:</label>
+                    <div class="input-wrapper">
+                        <i class="ri-time-line input-icon"></i>
+                        <input type="datetime-local" id="dateAppoinment">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="locations">Elige la sucursal:</label>
+                    <div class="input-wrapper">
+                        <i class="ri-store-2-line input-icon"></i>
+                        <input list="locationsList" id="locations" placeholder="Busca tu sucursal preferida...">
+                        <datalist id="locationsList">
+                            <option value="Xicotepec, Centro"></option>
+                            <option value="Xicotepec, El Tabacal"></option>
+                            <option value="San Isidro, Tierra Negra"></option>
+                            <option value="Necaxa, Canaditas"></option>
+                            <option value="Huauchinango, Petrolera 1"></option>
+                        </datalist>
+                    </div>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="descriptionText">Descripción de la Cita:</label>
+                    <div class="input-wrapper textarea-wrapper">
+                        <i class="ri-draft-line input-icon"></i>
+                        <textarea id="descriptionText"
+                            placeholder="Describe brevemente el motivo de la cita..."></textarea>
+                    </div>
+                </div>
             </fieldset>
 
-            <fieldset>
-                <legend>Solicitud de Herramientas para Servicio Mecánico: </legend>
-                <label for="resourceCategory">Categoría de recurso: </label>
-                <input type="radio" id="resourceCategory" name="resourceCategory" value="refaccion"> Refacción
-                <input type="radio" id="resourceTool" name="resourceCategory" value="tool"> Herramienta
-                <br>
-                <select>
-                    <optgroup label="Piezas de Motor">
-                        <option value="bujia">Bujía</option>
-                        <option value="filtro_aceite">Filtro de Aceite</option>
-                        <option value="banda_distribucion">Banda de Distribución</option>
-                    </optgroup>
-                    <optgroup label="Piezas de Transmisión">
-                        <option value="disco_embrague">Disco de Embrague</option>
-                        <option value="collarin">Collarín de Embrague</option>
-                        <option value="junta_homocinética">Junta Homocinética</option>
-                        <option value="semieje">Semieje de transmisión</option>
-                    </optgroup>
-                    <optgroup label="Piezas de Suspensión">
-                        <option value="amortiguador">Amortiguador</option>
-                        <option value="rotula">Rótula de suspensión</option>
-                    </optgroup>
-                    <optgroup label="Llaves y Herramientas Especializadas">
-                        <option value="llave_combinada">Llave combinada</option>
-                        <option value="llave_torx">Llave torx</option>
-                        <option value="llave_dinamometrica">Llave dinamométrica</option>
-                        <option value="extractor_poleas">Extractor de poléas</option>
-                        <option value="compresor_resortes">Compresor de resortes</option>
-                        <option value="scanner_obd2">Escáner automotriz OBD-II</option>
-                    </optgroup>
-                </select>
-                <label for="toolQuantity">Cantidad:</label>
-                <input type="number" id="toolQuantity" min="1" max="10">
-                <button id="requestTool">Solicitar Herramienta</button>
-                <br>
-                <br>
-                <label>Herramientas para la orden de servicio </label>
-                <table border="1">
-                    <thead>
-                        <tr>
-                            <th scope="col">No.</th>
-                            <th scope="col">Herramienta</th>
-                            <th scope="col">Categoría</th>
-                            <th scope="col">Cantidad</th>
-                            <th scope="col">Unidad</th>
-                        </tr>
-                    </thead>
-                    <tr>
-                        <td> 1. </td>
-                        <td>Llave combinada</td>
-                        <td>Herramienta manual</td>
-                        <td>4</td>
-                        <td>Piezas</td>
-                    </tr>
-                    <tr>
-                        <td> 2. </td>
-                        <td>Llave dinamométrica</td>
-                        <td>Herramienta especializada</td>
-                        <td>2</td>
-                        <td>Piezas</td>
-                    </tr>
-                    <tr>
-                        <td> 3. </td>
-                        <td>Extractor de poleas</td>
-                        <td>Herramienta especializada</td>
-                        <td>2</td>
-                        <td>Piezas</td>
-                    </tr>
-                    <tr>
-                        <td> 4. </td>
-                        <td>Llave Torx</td>
-                        <td>Herramienta manual</td>
-                        <td>3</td>
-                        <td>Juegos</td>
-                    </tr>
-                    <tr>
-                        <th colspan="3" style="text-align: center;"> Total Unidades </th>
-                        <td>10</td>
-                        <td>-</td>
-                    </tr>
-                </table>
+            <!-- 6. SOLICITUD DE HERRAMIENTAS -->
+            <fieldset class="form-grid">
+                <legend>Solicitud de Herramientas para Servicio Mecánico:</legend>
+
+                <div class="form-group full-width">
+                    <label>Categoría de recurso:</label>
+                    <div class="radio-group-inline">
+                        <label class="radio-option">
+                            <input type="radio" id="resourceCategory" name="resourceCategory" value="refaccion">
+                            <span>Refacción</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" id="resourceTool" name="resourceCategory" value="tool" checked>
+                            <span>Herramienta</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="selectHerramientas">Seleccionar Recurso:</label>
+                    <div class="input-wrapper">
+                        <i class="ri-tools-line input-icon"></i>
+                        <select id="selectHerramientas">
+                            <optgroup label="Piezas de Motor">
+                                <option value="bujia">Bujía</option>
+                                <option value="filtro_aceite">Filtro de Aceite</option>
+                                <option value="banda_distribucion">Banda de Distribución</option>
+                            </optgroup>
+                            <optgroup label="Piezas de Transmisión">
+                                <option value="disco_embrague">Disco de Embrague</option>
+                                <option value="collarin">Collarín de Embrague</option>
+                                <option value="junta_homocinetica">Junta Homocinética</option>
+                                <option value="semieje">Semieje de transmisión</option>
+                            </optgroup>
+                            <optgroup label="Piezas de Suspensión">
+                                <option value="amortiguador">Amortiguador</option>
+                                <option value="rotula">Rótula de suspensión</option>
+                            </optgroup>
+                            <optgroup label="Llaves y Herramientas Especializadas">
+                                <option value="llave_combinada">Llave combinada</option>
+                                <option value="llave_torx">Llave torx</option>
+                                <option value="llave_dinamometrica">Llave dinamométrica</option>
+                                <option value="extractor_poleas">Extractor de poleas</option>
+                                <option value="compresor_resortes">Compresor de resortes</option>
+                                <option value="scanner_obd2">Escáner automotriz OBD-II</option>
+                            </optgroup>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="toolQuantity">Cantidad:</label>
+                    <div class="input-wrapper">
+                        <i class="ri-hashtag input-icon"></i>
+                        <input type="number" id="toolQuantity" min="1" max="10" value="1">
+                    </div>
+                </div>
+
+                <div class="form-group full-width">
+                    <button type="button" id="requestTool" class="btn-action">
+                        <i class="ri-add-circle-line"></i> Solicitar Herramienta
+                    </button>
+                </div>
+
+                <div class="form-group full-width">
+                    <h4 class="sub-table-title">Herramientas para la orden de servicio:</h4>
+                    <div class="table-container">
+                        <table class="custom-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">No.</th>
+                                    <th scope="col">Herramienta</th>
+                                    <th scope="col">Categoría</th>
+                                    <th scope="col">Cantidad</th>
+                                    <th scope="col">Unidad</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1.</td>
+                                    <td>Llave combinada</td>
+                                    <td>Herramienta manual</td>
+                                    <td>4</td>
+                                    <td>Piezas</td>
+                                </tr>
+                                <tr>
+                                    <td>2.</td>
+                                    <td>Llave dinamométrica</td>
+                                    <td>Herramienta especializada</td>
+                                    <td>2</td>
+                                    <td>Piezas</td>
+                                </tr>
+                                <tr>
+                                    <td>3.</td>
+                                    <td>Extractor de poleas</td>
+                                    <td>Herramienta especializada</td>
+                                    <td>2</td>
+                                    <td>Piezas</td>
+                                </tr>
+                                <tr>
+                                    <td>4.</td>
+                                    <td>Llave Torx</td>
+                                    <td>Herramienta manual</td>
+                                    <td>3</td>
+                                    <td>Juegos</td>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                                <tr class="total-row">
+                                    <th colspan="3">Total Unidades</th>
+                                    <td>11</td>
+                                    <td>-</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
 
             </fieldset>
+
         </form>
     </main>
     <script src="./js/app.js"></script>
