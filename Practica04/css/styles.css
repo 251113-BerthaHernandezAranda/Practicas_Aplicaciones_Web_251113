@@ -516,6 +516,12 @@ h4 {
     display: block;
 }
 
+.caracteres {
+    font-size: 0.78rem;
+    color: #6b7280;
+    font-weight: 500;
+}
+
 /* Cajas e Inputs Especiales */
 .info-box {
     background-color: #f8fafc;
@@ -920,6 +926,7 @@ h4 {
     background-color: #ffffff;
     padding: 16px 24px;
     margin-bottom: 24px;
+    border-bottom: 1px solid #e2e8f0;
 }
 
 /* Cada paso individual (Por defecto en gris) */
@@ -929,7 +936,8 @@ h4 {
     align-items: center;
     text-align: center;
     gap: 6px;
-    color: #94a3b8; /* Texto gris inactivo */
+    color: #94a3b8;
+    /* Texto gris inactivo */
     font-weight: 500;
     font-size: 1rem;
     transition: all 0.3s ease;
@@ -952,13 +960,16 @@ h4 {
 
 /* ESTILOS PARA EL PASO SELECCIONADO / ACTIVO (Naranja) */
 .form-progress .progress-step.active {
-    color: #ea580c; /* Color de texto naranja */
+    color: #ea580c;
+    /* Color de texto naranja */
     font-weight: 600;
 }
 
 .form-progress .progress-step.active .step-num {
-    background-color: #ea580c; /* Fondo del círculo naranja */
-    color: #ffffff; /* Número en blanco */
+    background-color: #ea580c;
+    /* Fondo del círculo naranja */
+    color: #ffffff;
+    /* Número en blanco */
     box-shadow: 0 0 10px rgba(234, 88, 12, 0.3);
 }
 
@@ -969,9 +980,216 @@ h4 {
         align-items: flex-start;
         gap: 16px;
     }
-    .form-progress .progress-step{
-    flex-direction: row;
-    align-items: center;
-    text-align: left;
+
+    .form-progress .progress-step {
+        flex-direction: row;
+        align-items: center;
+        text-align: left;
+    }
 }
+
+/* --- LÍNEA DE PROGRESO DE PASOS (STEPPER) --- */
+.form-progress {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 1.2rem;
+    margin-bottom: 2rem;
+}
+
+.progress-step {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    cursor: pointer;
+    opacity: 0.5;
+    transition: all 0.25s ease;
+    user-select: none;
+}
+
+.progress-step.active {
+    opacity: 1;
+}
+
+.step-num {
+    background-color: #f1f5f9;
+    color: #64748b;
+    font-weight: 800;
+    font-size: 0.85rem;
+    padding: 0.3rem 0.6rem;
+    border-radius: 6px;
+    transition: all 0.25s ease;
+}
+
+.progress-step.active .step-num {
+    background-color: var(--accent-orange, #f97316);
+    color: #ffffff;
+}
+
+.step-text {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #475569;
+}
+
+.progress-step.active .step-text {
+    color: var(--accent-orange, #f97316);
+    font-weight: 700;
+}
+
+/* --- CONTROL DE PASOS (MOSTRAR / OCULTAR) --- */
+.form-step {
+    display: none;
+}
+
+.form-step.active {
+    display: block;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- BOTONERA NAVEGACIÓN INFERIOR --- */
+.form-navigation-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid #f1f5f9;
+}
+
+.right-footer-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.btn-step-prev,
+.btn-step-reset,
+.btn-step-next {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-size: 0.88rem;
+    font-weight: 700;
+    padding: 0.65rem 1.4rem;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* Botón Anterior */
+.btn-step-prev {
+    background-color: #f1f5f9;
+    color: #64748b;
+}
+
+.btn-step-prev:hover:not(:disabled) {
+    background-color: #e2e8f0;
+    color: #1e293b;
+}
+
+.btn-step-prev:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* Botón Limpiar */
+.btn-step-reset {
+    background-color: #f8fafc;
+    color: #64748b;
+    border: 1px solid #e2e8f0;
+}
+
+.btn-step-reset:hover {
+    background-color: #f1f5f9;
+    color: #334155;
+}
+
+/* Botón Siguiente / Registrar (Naranja) */
+.btn-step-next {
+    background-color: var(--accent-orange, #f97316);
+    color: #ffffff;
+    padding: 0.65rem 1.8rem;
+}
+
+.btn-step-next:hover {
+    background-color: #ea580c;
+    box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+}
+
+/* Botón para quitar el archivo adjunto */
+.btn-remove-file {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 0.3rem 0.6rem;
+    font-size: 0.75rem;
+    color: #334155;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-remove-file:hover {
+    background-color: #f1f5f9;
+    color: #ef4444;
+    border-color: #f1f5f9;
+}
+
+/* 1. Ocultar todos los mensajes de error por defecto */
+.form-group .error-message {
+    display: none;
+}
+
+/* 2. Mostrar el mensaje de error en rojo al activar .has-error */
+.form-group.has-error .error-message {
+    display: block;
+    color: #dc2626;
+    font-size: 0.85rem;
+    margin-top: 0.35rem;
+}
+
+/* 3. Cambiar el texto del checkbox a rojo si no está marcado */
+.form-group.has-error .inline-label {
+    color: #dc2626;
+}
+
+/* 4. Estilo visual de la alerta de la parte superior */
+.alert-banner {
+    background-color: #fef2f2;
+    border: 1px solid #fca5a5;
+    color: #991b1b;
+    padding: 0.75rem 1rem;
+    border-radius: 6px;
+    margin-bottom: 1.25rem;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 500;
+}
+
+/* Alerta en estilo Naranja (Envío Simulado / Advertencia) */
+.alert-banner.alert-warning {
+    background-color: #fff7ed;
+    /* Fondo naranja muy claro */
+    border-color: #fdba74;
+    /* Borde naranja */
+    color: #c2410c;
+    /* Texto e icono en naranja */
 }
