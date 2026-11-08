@@ -1,0 +1,1919 @@
+{
+    "paises": [
+        {
+            "nombre": "México",
+            "estados": [
+                {
+                    "nombre": "Puebla",
+                    "municipios": [
+                        {
+                            "nombre": "Acajete",
+                            "codigosPostales": [
+                                "75110"
+                            ]
+                        },
+                        {
+                            "nombre": "Acateno",
+                            "codigosPostales": [
+                                "73640"
+                            ]
+                        },
+                        {
+                            "nombre": "Acatlán",
+                            "codigosPostales": [
+                                "74800"
+                            ]
+                        },
+                        {
+                            "nombre": "Acatzingo",
+                            "codigosPostales": [
+                                "75150"
+                            ]
+                        },
+                        {
+                            "nombre": "Acteopan",
+                            "codigosPostales": [
+                                "74330"
+                            ]
+                        },
+                        {
+                            "nombre": "Ahuacatlán",
+                            "codigosPostales": [
+                                "73330"
+                            ]
+                        },
+                        {
+                            "nombre": "Ahuatlán",
+                            "codigosPostales": [
+                                "74550"
+                            ]
+                        },
+                        {
+                            "nombre": "Ahuazotepec",
+                            "codigosPostales": [
+                                "73110"
+                            ]
+                        },
+                        {
+                            "nombre": "Ahuehuetitla",
+                            "codigosPostales": [
+                                "74830"
+                            ]
+                        },
+                        {
+                            "nombre": "Ajalpan",
+                            "codigosPostales": [
+                                "75910"
+                            ]
+                        },
+                        {
+                            "nombre": "Albino Zertuche",
+                            "codigosPostales": [
+                                "74870"
+                            ]
+                        },
+                        {
+                            "nombre": "Aljojuca",
+                            "codigosPostales": [
+                                "75530"
+                            ]
+                        },
+                        {
+                            "nombre": "Altepexi",
+                            "codigosPostales": [
+                                "75930"
+                            ]
+                        },
+                        {
+                            "nombre": "Amixtlán",
+                            "codigosPostales": [
+                                "73350"
+                            ]
+                        },
+                        {
+                            "nombre": "Amozoc",
+                            "codigosPostales": [
+                                "72980"
+                            ]
+                        },
+                        {
+                            "nombre": "Aquixtla",
+                            "codigosPostales": [
+                                "73620"
+                            ]
+                        },
+                        {
+                            "nombre": "Atempan",
+                            "codigosPostales": [
+                                "73920"
+                            ]
+                        },
+                        {
+                            "nombre": "Atexcal",
+                            "codigosPostales": [
+                                "75440"
+                            ]
+                        },
+                        {
+                            "nombre": "Atlequizayan",
+                            "codigosPostales": [
+                                "73570"
+                            ]
+                        },
+                        {
+                            "nombre": "Atlixco",
+                            "codigosPostales": [
+                                "74200",
+                                "74210"
+                            ]
+                        },
+                        {
+                            "nombre": "Atoyatempan",
+                            "codigosPostales": [
+                                "75600"
+                            ]
+                        },
+                        {
+                            "nombre": "Atzala",
+                            "codigosPostales": [
+                                "74580"
+                            ]
+                        },
+                        {
+                            "nombre": "Atzitzihuacán",
+                            "codigosPostales": [
+                                "74320"
+                            ]
+                        },
+                        {
+                            "nombre": "Atzitzintla",
+                            "codigosPostales": [
+                                "75540"
+                            ]
+                        },
+                        {
+                            "nombre": "Axutla",
+                            "codigosPostales": [
+                                "74840"
+                            ]
+                        },
+                        {
+                            "nombre": "Ayotoxco de Guerrero",
+                            "codigosPostales": [
+                                "73600"
+                            ]
+                        },
+                        {
+                            "nombre": "Calpan",
+                            "codigosPostales": [
+                                "74170"
+                            ]
+                        },
+                        {
+                            "nombre": "Caltepec",
+                            "codigosPostales": [
+                                "75870"
+                            ]
+                        },
+                        {
+                            "nombre": "Camocuautla",
+                            "codigosPostales": [
+                                "73370"
+                            ]
+                        },
+                        {
+                            "nombre": "Cañada Morelos",
+                            "codigosPostales": [
+                                "75570"
+                            ]
+                        },
+                        {
+                            "nombre": "Caxhuacan",
+                            "codigosPostales": [
+                                "73560"
+                            ]
+                        },
+                        {
+                            "nombre": "Chalchicomula de Sesma",
+                            "codigosPostales": [
+                                "75520"
+                            ]
+                        },
+                        {
+                            "nombre": "Chapulco",
+                            "codigosPostales": [
+                                "75810"
+                            ]
+                        },
+                        {
+                            "nombre": "Chiautla",
+                            "codigosPostales": [
+                                "74700"
+                            ]
+                        },
+                        {
+                            "nombre": "Chiautzingo",
+                            "codigosPostales": [
+                                "74100"
+                            ]
+                        },
+                        {
+                            "nombre": "Chichiquila",
+                            "codigosPostales": [
+                                "75070"
+                            ]
+                        },
+                        {
+                            "nombre": "Chiconcuautla",
+                            "codigosPostales": [
+                                "73220"
+                            ]
+                        },
+                        {
+                            "nombre": "Chietla",
+                            "codigosPostales": [
+                                "74500"
+                            ]
+                        },
+                        {
+                            "nombre": "Chigmecatitlán",
+                            "codigosPostales": [
+                                "74910"
+                            ]
+                        },
+                        {
+                            "nombre": "Chignahuapan",
+                            "codigosPostales": [
+                                "73300"
+                            ]
+                        },
+                        {
+                            "nombre": "Chignautla",
+                            "codigosPostales": [
+                                "73950"
+                            ]
+                        },
+                        {
+                            "nombre": "Chila",
+                            "codigosPostales": [
+                                "74920"
+                            ]
+                        },
+                        {
+                            "nombre": "Chila de la Sal",
+                            "codigosPostales": [
+                                "74750"
+                            ]
+                        },
+                        {
+                            "nombre": "Chilchotla",
+                            "codigosPostales": [
+                                "75050"
+                            ]
+                        },
+                        {
+                            "nombre": "Chinantla",
+                            "codigosPostales": [
+                                "74860"
+                            ]
+                        },
+                        {
+                            "nombre": "Coatepec",
+                            "codigosPostales": [
+                                "73340"
+                            ]
+                        },
+                        {
+                            "nombre": "Coatzingo",
+                            "codigosPostales": [
+                                "74930"
+                            ]
+                        },
+                        {
+                            "nombre": "Cohetzala",
+                            "codigosPostales": [
+                                "74770"
+                            ]
+                        },
+                        {
+                            "nombre": "Cohuecan",
+                            "codigosPostales": [
+                                "74340"
+                            ]
+                        },
+                        {
+                            "nombre": "Coronango",
+                            "codigosPostales": [
+                                "72670"
+                            ]
+                        },
+                        {
+                            "nombre": "Coxcatlán",
+                            "codigosPostales": [
+                                "75880"
+                            ]
+                        },
+                        {
+                            "nombre": "Coyomeapan",
+                            "codigosPostales": [
+                                "75980"
+                            ]
+                        },
+                        {
+                            "nombre": "Coyotepec",
+                            "codigosPostales": [
+                                "74950"
+                            ]
+                        },
+                        {
+                            "nombre": "Cuapiaxtla de Madero",
+                            "codigosPostales": [
+                                "75400"
+                            ]
+                        },
+                        {
+                            "nombre": "Cuautempan",
+                            "codigosPostales": [
+                                "73510"
+                            ]
+                        },
+                        {
+                            "nombre": "Cuautinchán",
+                            "codigosPostales": [
+                                "75200"
+                            ]
+                        },
+                        {
+                            "nombre": "Cuautlancingo",
+                            "codigosPostales": [
+                                "72700"
+                            ]
+                        },
+                        {
+                            "nombre": "Cuetzalan del Progreso",
+                            "codigosPostales": [
+                                "73560"
+                            ]
+                        },
+                        {
+                            "nombre": "Cuyoaco",
+                            "codigosPostales": [
+                                "73980"
+                            ]
+                        },
+                        {
+                            "nombre": "Domingo Arenas",
+                            "codigosPostales": [
+                                "74150"
+                            ]
+                        },
+                        {
+                            "nombre": "Epatlán",
+                            "codigosPostales": [
+                                "74600"
+                            ]
+                        },
+                        {
+                            "nombre": "Esperanza",
+                            "codigosPostales": [
+                                "75550"
+                            ]
+                        },
+                        {
+                            "nombre": "Francisco Z. Mena",
+                            "codigosPostales": [
+                                "73020"
+                            ]
+                        },
+                        {
+                            "nombre": "General Felipe Ángeles",
+                            "codigosPostales": [
+                                "75300"
+                            ]
+                        },
+                        {
+                            "nombre": "Guadalupe",
+                            "codigosPostales": [
+                                "74880"
+                            ]
+                        },
+                        {
+                            "nombre": "Guadalupe Victoria",
+                            "codigosPostales": [
+                                "75030"
+                            ]
+                        },
+                        {
+                            "nombre": "Hermenegildo Galeana",
+                            "codigosPostales": [
+                                "73320"
+                            ]
+                        },
+                        {
+                            "nombre": "Honey",
+                            "codigosPostales": [
+                                "73140"
+                            ]
+                        },
+                        {
+                            "nombre": "Huaquechula",
+                            "codigosPostales": [
+                                "74370"
+                            ]
+                        },
+                        {
+                            "nombre": "Huatlatlauca",
+                            "codigosPostales": [
+                                "74900"
+                            ]
+                        },
+                        {
+                            "nombre": "Huauchinango",
+                            "codigosPostales": [
+                                "73160",
+                                "73170"
+                            ]
+                        },
+                        {
+                            "nombre": "Huehuetla",
+                            "codigosPostales": [
+                                "73470"
+                            ]
+                        },
+                        {
+                            "nombre": "Huehuetlán el Chico",
+                            "codigosPostales": [
+                                "74730"
+                            ]
+                        },
+                        {
+                            "nombre": "Huehuetlán el Grande",
+                            "codigosPostales": [
+                                "74960"
+                            ]
+                        },
+                        {
+                            "nombre": "Huejotzingo",
+                            "codigosPostales": [
+                                "74160"
+                            ]
+                        },
+                        {
+                            "nombre": "Hueyapan",
+                            "codigosPostales": [
+                                "73900"
+                            ]
+                        },
+                        {
+                            "nombre": "Hueytamalco",
+                            "codigosPostales": [
+                                "73580"
+                            ]
+                        },
+                        {
+                            "nombre": "Hueytlalpan",
+                            "codigosPostales": [
+                                "73450"
+                            ]
+                        },
+                        {
+                            "nombre": "Huitzilan de Serdán",
+                            "codigosPostales": [
+                                "73490"
+                            ]
+                        },
+                        {
+                            "nombre": "Huitziltepec",
+                            "codigosPostales": [
+                                "75640"
+                            ]
+                        },
+                        {
+                            "nombre": "Ixcamilpa de Guerrero",
+                            "codigosPostales": [
+                                "74790"
+                            ]
+                        },
+                        {
+                            "nombre": "Ixtacamaxtitlán",
+                            "codigosPostales": [
+                                "73680"
+                            ]
+                        },
+                        {
+                            "nombre": "Ixtaptepec",
+                            "codigosPostales": [
+                                "74850"
+                            ]
+                        },
+                        {
+                            "nombre": "Izúcar de Matamoros",
+                            "codigosPostales": [
+                                "74400"
+                            ]
+                        },
+                        {
+                            "nombre": "Jalpan",
+                            "codigosPostales": [
+                                "73050"
+                            ]
+                        },
+                        {
+                            "nombre": "Jolalpan",
+                            "codigosPostales": [
+                                "74710"
+                            ]
+                        },
+                        {
+                            "nombre": "Jonotla",
+                            "codigosPostales": [
+                                "73460"
+                            ]
+                        },
+                        {
+                            "nombre": "Jopala",
+                            "codigosPostales": [
+                                "73280"
+                            ]
+                        },
+                        {
+                            "nombre": "Juan C. Bonilla",
+                            "codigosPostales": [
+                                "72650"
+                            ]
+                        },
+                        {
+                            "nombre": "Juan Galindo",
+                            "codigosPostales": [
+                                "73200"
+                            ]
+                        },
+                        {
+                            "nombre": "Juan N. Méndez",
+                            "codigosPostales": [
+                                "75480"
+                            ]
+                        },
+                        {
+                            "nombre": "La Magdalena Tlatlauquitepec",
+                            "codigosPostales": [
+                                "74980"
+                            ]
+                        },
+                        {
+                            "nombre": "Lafragua",
+                            "codigosPostales": [
+                                "75010"
+                            ]
+                        },
+                        {
+                            "nombre": "Libres",
+                            "codigosPostales": [
+                                "73780"
+                            ]
+                        },
+                        {
+                            "nombre": "Mazapiltepec de Juárez",
+                            "codigosPostales": [
+                                "75370"
+                            ]
+                        },
+                        {
+                            "nombre": "Mixtla",
+                            "codigosPostales": [
+                                "75620"
+                            ]
+                        },
+                        {
+                            "nombre": "Molcaxac",
+                            "codigosPostales": [
+                                "75650"
+                            ]
+                        },
+                        {
+                            "nombre": "Naupan",
+                            "codigosPostales": [
+                                "73240"
+                            ]
+                        },
+                        {
+                            "nombre": "Nauzontla",
+                            "codigosPostales": [
+                                "73820"
+                            ]
+                        },
+                        {
+                            "nombre": "Nealtican",
+                            "codigosPostales": [
+                                "74190"
+                            ]
+                        },
+                        {
+                            "nombre": "Nicolás Bravo",
+                            "codigosPostales": [
+                                "75800"
+                            ]
+                        },
+                        {
+                            "nombre": "Nopalucan",
+                            "codigosPostales": [
+                                "75350"
+                            ]
+                        },
+                        {
+                            "nombre": "Ocotepec",
+                            "codigosPostales": [
+                                "73750"
+                            ]
+                        },
+                        {
+                            "nombre": "Ocoyucan",
+                            "codigosPostales": [
+                                "72850"
+                            ]
+                        },
+                        {
+                            "nombre": "Olintla",
+                            "codigosPostales": [
+                                "73440"
+                            ]
+                        },
+                        {
+                            "nombre": "Oriental",
+                            "codigosPostales": [
+                                "73740"
+                            ]
+                        },
+                        {
+                            "nombre": "Pahuatlán",
+                            "codigosPostales": [
+                                "73000"
+                            ]
+                        },
+                        {
+                            "nombre": "Palmar de Bravo",
+                            "codigosPostales": [
+                                "75500"
+                            ]
+                        },
+                        {
+                            "nombre": "Petlalcingo",
+                            "codigosPostales": [
+                                "74970"
+                            ]
+                        },
+                        {
+                            "nombre": "Piaxtla",
+                            "codigosPostales": [
+                                "74890"
+                            ]
+                        },
+                        {
+                            "nombre": "Puebla",
+                            "codigosPostales": [
+                                "72000",
+                                "72100",
+                                "72200",
+                                "72300",
+                                "72400",
+                                "72500"
+                            ]
+                        },
+                        {
+                            "nombre": "Quecholac",
+                            "codigosPostales": [
+                                "75460"
+                            ]
+                        },
+                        {
+                            "nombre": "Quimixtlán",
+                            "codigosPostales": [
+                                "75090"
+                            ]
+                        },
+                        {
+                            "nombre": "Rafael Lara Grajales",
+                            "codigosPostales": [
+                                "75370"
+                            ]
+                        },
+                        {
+                            "nombre": "San Andrés Cholula",
+                            "codigosPostales": [
+                                "72810"
+                            ]
+                        },
+                        {
+                            "nombre": "San Antonio Cañada",
+                            "codigosPostales": [
+                                "75820"
+                            ]
+                        },
+                        {
+                            "nombre": "San Diego la Mesa Tochimiltzingo",
+                            "codigosPostales": [
+                                "74360"
+                            ]
+                        },
+                        {
+                            "nombre": "San Felipe Teotlalcingo",
+                            "codigosPostales": [
+                                "74120"
+                            ]
+                        },
+                        {
+                            "nombre": "San Felipe Tepatlán",
+                            "codigosPostales": [
+                                "73380"
+                            ]
+                        },
+                        {
+                            "nombre": "San Gabriel Chilac",
+                            "codigosPostales": [
+                                "75890"
+                            ]
+                        },
+                        {
+                            "nombre": "San Gregorio Atzompa",
+                            "codigosPostales": [
+                                "72825"
+                            ]
+                        },
+                        {
+                            "nombre": "San Jerónimo Tecuanipan",
+                            "codigosPostales": [
+                                "74180"
+                            ]
+                        },
+                        {
+                            "nombre": "San Jerónimo Xayacatlán",
+                            "codigosPostales": [
+                                "74940"
+                            ]
+                        },
+                        {
+                            "nombre": "San José Chiapa",
+                            "codigosPostales": [
+                                "75830"
+                            ]
+                        },
+                        {
+                            "nombre": "San José Miahuatlán",
+                            "codigosPostales": [
+                                "75960"
+                            ]
+                        },
+                        {
+                            "nombre": "San Juan Atenco",
+                            "codigosPostales": [
+                                "75510"
+                            ]
+                        },
+                        {
+                            "nombre": "San Juan Atzompa",
+                            "codigosPostales": [
+                                "74640"
+                            ]
+                        },
+                        {
+                            "nombre": "San Martín Texmelucan",
+                            "codigosPostales": [
+                                "74000",
+                                "74010"
+                            ]
+                        },
+                        {
+                            "nombre": "San Martín Totoltepec",
+                            "codigosPostales": [
+                                "74620"
+                            ]
+                        },
+                        {
+                            "nombre": "San Matías Tlalancaleca",
+                            "codigosPostales": [
+                                "74130"
+                            ]
+                        },
+                        {
+                            "nombre": "San Miguel Ixitlán",
+                            "codigosPostales": [
+                                "74990"
+                            ]
+                        },
+                        {
+                            "nombre": "San Miguel Xoxtla",
+                            "codigosPostales": [
+                                "72680"
+                            ]
+                        },
+                        {
+                            "nombre": "San Nicolás Buenos Aires",
+                            "codigosPostales": [
+                                "75380"
+                            ]
+                        },
+                        {
+                            "nombre": "San Nicolás de los Ranchos",
+                            "codigosPostales": [
+                                "74175"
+                            ]
+                        },
+                        {
+                            "nombre": "San Pablo Anicano",
+                            "codigosPostales": [
+                                "74820"
+                            ]
+                        },
+                        {
+                            "nombre": "San Pedro Cholula",
+                            "codigosPostales": [
+                                "72760"
+                            ]
+                        },
+                        {
+                            "nombre": "San Pedro Yeloixtlahuaca",
+                            "codigosPostales": [
+                                "74810"
+                            ]
+                        },
+                        {
+                            "nombre": "San Salvador el Seco",
+                            "codigosPostales": [
+                                "75180"
+                            ]
+                        },
+                        {
+                            "nombre": "San Salvador el Verde",
+                            "codigosPostales": [
+                                "74140"
+                            ]
+                        },
+                        {
+                            "nombre": "San Salvador Huixcolotla",
+                            "codigosPostales": [
+                                "75430"
+                            ]
+                        },
+                        {
+                            "nombre": "San Sebastián Tlacotepec",
+                            "codigosPostales": [
+                                "75970"
+                            ]
+                        },
+                        {
+                            "nombre": "Santa Isabel Cholula",
+                            "codigosPostales": [
+                                "74350"
+                            ]
+                        },
+                        {
+                            "nombre": "Santiago Miahuatlán",
+                            "codigosPostales": [
+                                "75850"
+                            ]
+                        },
+                        {
+                            "nombre": "Santo Tomás Hueyotlipan",
+                            "codigosPostales": [
+                                "75610"
+                            ]
+                        },
+                        {
+                            "nombre": "Soltepec",
+                            "codigosPostales": [
+                                "75320"
+                            ]
+                        },
+                        {
+                            "nombre": "Tecali de Herrera",
+                            "codigosPostales": [
+                                "75240"
+                            ]
+                        },
+                        {
+                            "nombre": "Tecamachalco",
+                            "codigosPostales": [
+                                "75670"
+                            ]
+                        },
+                        {
+                            "nombre": "Tecomatlán",
+                            "codigosPostales": [
+                                "74875"
+                            ]
+                        },
+                        {
+                            "nombre": "Tehuacán",
+                            "codigosPostales": [
+                                "75700",
+                                "75710"
+                            ]
+                        },
+                        {
+                            "nombre": "Tehuitzingo",
+                            "codigosPostales": [
+                                "74840"
+                            ]
+                        },
+                        {
+                            "nombre": "Tenampulco",
+                            "codigosPostales": [
+                                "73650"
+                            ]
+                        },
+                        {
+                            "nombre": "Teopantlán",
+                            "codigosPostales": [
+                                "74650"
+                            ]
+                        },
+                        {
+                            "nombre": "Teotlalco",
+                            "codigosPostales": [
+                                "74780"
+                            ]
+                        },
+                        {
+                            "nombre": "Tepanco de López",
+                            "codigosPostales": [
+                                "75840"
+                            ]
+                        },
+                        {
+                            "nombre": "Tepatlaxco de Hidalgo",
+                            "codigosPostales": [
+                                "75100"
+                            ]
+                        },
+                        {
+                            "nombre": "Tepemaxalco",
+                            "codigosPostales": [
+                                "74310"
+                            ]
+                        },
+                        {
+                            "nombre": "Tepeojuma",
+                            "codigosPostales": [
+                                "74380"
+                            ]
+                        },
+                        {
+                            "nombre": "Tepetzintla",
+                            "codigosPostales": [
+                                "73360"
+                            ]
+                        },
+                        {
+                            "nombre": "Tepeyahualco",
+                            "codigosPostales": [
+                                "73700"
+                            ]
+                        },
+                        {
+                            "nombre": "Tepeyahualco de Cuauhtémoc",
+                            "codigosPostales": [
+                                "75680"
+                            ]
+                        },
+                        {
+                            "nombre": "Tetela de Ocampo",
+                            "codigosPostales": [
+                                "73640"
+                            ]
+                        },
+                        {
+                            "nombre": "Teteles de Avila Castillo",
+                            "codigosPostales": [
+                                "73960"
+                            ]
+                        },
+                        {
+                            "nombre": "Teziutlán",
+                            "codigosPostales": [
+                                "73800"
+                            ]
+                        },
+                        {
+                            "nombre": "Tianguismanalco",
+                            "codigosPostales": [
+                                "74300"
+                            ]
+                        },
+                        {
+                            "nombre": "Tlachichuca",
+                            "codigosPostales": [
+                                "75040"
+                            ]
+                        },
+                        {
+                            "nombre": "Tlacotepec de Benito Juárez",
+                            "codigosPostales": [
+                                "75690"
+                            ]
+                        },
+                        {
+                            "nombre": "Tlacuilotepec",
+                            "codigosPostales": [
+                                "73060"
+                            ]
+                        },
+                        {
+                            "nombre": "Tlahuapan",
+                            "codigosPostales": [
+                                "74110"
+                            ]
+                        },
+                        {
+                            "nombre": "Tlaltenango",
+                            "codigosPostales": [
+                                "72660"
+                            ]
+                        },
+                        {
+                            "nombre": "Tlanepantla",
+                            "codigosPostales": [
+                                "75630"
+                            ]
+                        },
+                        {
+                            "nombre": "Tlapacoya",
+                            "codigosPostales": [
+                                "73260"
+                            ]
+                        },
+                        {
+                            "nombre": "Tlapanalá",
+                            "codigosPostales": [
+                                "74670"
+                            ]
+                        },
+                        {
+                            "nombre": "Tlatlauquitepec",
+                            "codigosPostales": [
+                                "73900"
+                            ]
+                        },
+                        {
+                            "nombre": "Tlaxco",
+                            "codigosPostales": [
+                                "73070"
+                            ]
+                        },
+                        {
+                            "nombre": "Tochimilco",
+                            "codigosPostales": [
+                                "74330"
+                            ]
+                        },
+                        {
+                            "nombre": "Tochtepec",
+                            "codigosPostales": [
+                                "75410"
+                            ]
+                        },
+                        {
+                            "nombre": "Totoltepec de Guerrero",
+                            "codigosPostales": [
+                                "74935"
+                            ]
+                        },
+                        {
+                            "nombre": "Tulcingo",
+                            "codigosPostales": [
+                                "74760"
+                            ]
+                        },
+                        {
+                            "nombre": "Tuzamapan de Galeana",
+                            "codigosPostales": [
+                                "73540"
+                            ]
+                        },
+                        {
+                            "nombre": "Tzicatlacoyan",
+                            "codigosPostales": [
+                                "74990"
+                            ]
+                        },
+                        {
+                            "nombre": "Venustiano Carranza",
+                            "codigosPostales": [
+                                "73040"
+                            ]
+                        },
+                        {
+                            "nombre": "Vicente Guerrero",
+                            "codigosPostales": [
+                                "75950"
+                            ]
+                        },
+                        {
+                            "nombre": "Xayacatlán de Bravo",
+                            "codigosPostales": [
+                                "74945"
+                            ]
+                        },
+                        {
+                            "nombre": "Xicotepec",
+                            "codigosPostales": [
+                                "73080",
+                                "73089"
+                            ]
+                        },
+                        {
+                            "nombre": "Xiutetelco",
+                            "codigosPostales": [
+                                "73970"
+                            ]
+                        },
+                        {
+                            "nombre": "Xochiapulco",
+                            "codigosPostales": [
+                                "73660"
+                            ]
+                        },
+                        {
+                            "nombre": "Xochiltepec",
+                            "codigosPostales": [
+                                "74630"
+                            ]
+                        },
+                        {
+                            "nombre": "Xochitlán de Vicente Suárez",
+                            "codigosPostales": [
+                                "73520"
+                            ]
+                        },
+                        {
+                            "nombre": "Xochitlán Todos Santos",
+                            "codigosPostales": [
+                                "75450"
+                            ]
+                        },
+                        {
+                            "nombre": "Yaonáhuac",
+                            "codigosPostales": [
+                                "73910"
+                            ]
+                        },
+                        {
+                            "nombre": "Yehualtepec",
+                            "codigosPostales": [
+                                "75470"
+                            ]
+                        },
+                        {
+                            "nombre": "Zacapala",
+                            "codigosPostales": [
+                                "74975"
+                            ]
+                        },
+                        {
+                            "nombre": "Zacapoaxtla",
+                            "codigosPostales": [
+                                "73680"
+                            ]
+                        },
+                        {
+                            "nombre": "Zacatlán",
+                            "codigosPostales": [
+                                "73310"
+                            ]
+                        },
+                        {
+                            "nombre": "Zapotitlán",
+                            "codigosPostales": [
+                                "75870"
+                            ]
+                        },
+                        {
+                            "nombre": "Zapotitlán de Méndez",
+                            "codigosPostales": [
+                                "73550"
+                            ]
+                        },
+                        {
+                            "nombre": "Zaragoza",
+                            "codigosPostales": [
+                                "73700"
+                            ]
+                        },
+                        {
+                            "nombre": "Zautla",
+                            "codigosPostales": [
+                                "73770"
+                            ]
+                        },
+                        {
+                            "nombre": "Zihuateutla",
+                            "codigosPostales": [
+                                "73100"
+                            ]
+                        },
+                        {
+                            "nombre": "Zinacatepec",
+                            "codigosPostales": [
+                                "75940"
+                            ]
+                        },
+                        {
+                            "nombre": "Zongozotla",
+                            "codigosPostales": [
+                                "73530"
+                            ]
+                        },
+                        {
+                            "nombre": "Zoquiapan",
+                            "codigosPostales": [
+                                "73590"
+                            ]
+                        },
+                        {
+                            "nombre": "Zoquitlán",
+                            "codigosPostales": [
+                                "75920"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "nombre": "Aguascalientes",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Baja California",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Baja California Sur",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Campeche",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Chiapas",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Chihuahua",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Ciudad de México",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Coahuila",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Colima",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Durango",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Estado de México",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Guanajuato",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Guerrero",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Hidalgo",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Jalisco",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Michoacán",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Morelos",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Nayarit",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Nuevo León",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Oaxaca",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Querétaro",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Quintana Roo",
+                    "municipios": []
+                },
+                {
+                    "nombre": "San Luis Potosí",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Sinaloa",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Sonora",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Tabasco",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Tamaulipas",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Tlaxcala",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Veracruz",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Yucatán",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Zacatecas",
+                    "municipios": []
+                }
+            ]
+        },
+        {
+            "nombre": "Estados Unidos",
+            "estados": [
+                {
+                    "nombre": "Alabama",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Alaska",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Arizona",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Arkansas",
+                    "municipios": []
+                },
+                {
+                    "nombre": "California",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Colorado",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Connecticut",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Delaware",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Florida",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Georgia",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Hawaii",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Idaho",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Illinois",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Indiana",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Iowa",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Kansas",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Kentucky",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Louisiana",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Maine",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Maryland",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Massachusetts",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Michigan",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Minnesota",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Mississippi",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Missouri",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Montana",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Nebraska",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Nevada",
+                    "municipios": []
+                },
+                {
+                    "nombre": "New Hampshire",
+                    "municipios": []
+                },
+                {
+                    "nombre": "New Jersey",
+                    "municipios": []
+                },
+                {
+                    "nombre": "New Mexico",
+                    "municipios": []
+                },
+                {
+                    "nombre": "New York",
+                    "municipios": []
+                },
+                {
+                    "nombre": "North Carolina",
+                    "municipios": []
+                },
+                {
+                    "nombre": "North Dakota",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Ohio",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Oklahoma",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Oregon",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Pennsylvania",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Rhode Island",
+                    "municipios": []
+                },
+                {
+                    "nombre": "South Carolina",
+                    "municipios": []
+                },
+                {
+                    "nombre": "South Dakota",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Tennessee",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Texas",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Utah",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Vermont",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Virginia",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Washington",
+                    "municipios": []
+                },
+                {
+                    "nombre": "West Virginia",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Wisconsin",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Wyoming",
+                    "municipios": []
+                }
+            ]
+        },
+        {
+            "nombre": "Canadá",
+            "estados": [
+                {
+                    "nombre": "Alberta",
+                    "municipios": []
+                },
+                {
+                    "nombre": "British Columbia",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Manitoba",
+                    "municipios": []
+                },
+                {
+                    "nombre": "New Brunswick",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Newfoundland and Labrador",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Nova Scotia",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Ontario",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Prince Edward Island",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Quebec",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Saskatchewan",
+                    "municipios": []
+                }
+            ]
+        },
+        {
+            "nombre": "Guatemala",
+            "estados": [
+                {
+                    "nombre": "Alta Verapaz",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Baja Verapaz",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Chimaltenango",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Chiquimula",
+                    "municipios": []
+                },
+                {
+                    "nombre": "El Progreso",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Escuintla",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Guatemala",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Huehuetenango",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Izabal",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Jalapa",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Jutiapa",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Petén",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Quetzaltenango",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Quiché",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Retalhuleu",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Sacatepéquez",
+                    "municipios": []
+                },
+                {
+                    "nombre": "San Marcos",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Santa Rosa",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Sololá",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Suchitepéquez",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Totonicapán",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Zacapa",
+                    "municipios": []
+                }
+            ]
+        },
+        {
+            "nombre": "Colombia",
+            "estados": [
+                {
+                    "nombre": "Amazonas",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Antioquia",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Arauca",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Atlántico",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Bogotá D.C.",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Bolívar",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Boyacá",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Caldas",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Caquetá",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Casanare",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Cauca",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Cesar",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Chocó",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Córdoba",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Cundinamarca",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Guainía",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Guaviare",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Huila",
+                    "municipios": []
+                },
+                {
+                    "nombre": "La Guajira",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Magdalena",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Meta",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Nariño",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Norte de Santander",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Putumayo",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Quindío",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Risaralda",
+                    "municipios": []
+                },
+                {
+                    "nombre": "San Andrés y Providencia",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Santander",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Sucre",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Tolima",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Valle del Cauca",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Vaupés",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Vichada",
+                    "municipios": []
+                }
+            ]
+        },
+        {
+            "nombre": "España",
+            "estados": [
+                {
+                    "nombre": "Andalucía",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Aragón",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Asturias",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Canarias",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Cantabria",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Castilla y León",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Castilla-La Mancha",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Cataluña",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Comunidad de Madrid",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Comunitat Valenciana",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Extremadura",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Galicia",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Islas Baleares",
+                    "municipios": []
+                },
+                {
+                    "nombre": "La Rioja",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Navarra",
+                    "municipios": []
+                },
+                {
+                    "nombre": "País Vasco",
+                    "municipios": []
+                },
+                {
+                    "nombre": "Región de Murcia",
+                    "municipios": []
+                }
+            ]
+        }
+    ]
+}

@@ -508,7 +508,8 @@ h4 {
     display: none;
     color: #dc2626;
     font-size: 0.78rem;
-    margin-top: 0.3rem;
+    margin-top: 1rem;
+    margin-left: 3.3rem;
     font-weight: 500;
 }
 
@@ -547,7 +548,7 @@ h4 {
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    margin: 1.5rem 0;
+    margin: 1.5rem 1.5rem;
 }
 
 .inline-label {
@@ -1192,4 +1193,89 @@ h4 {
     /* Borde naranja */
     color: #c2410c;
     /* Texto e icono en naranja */
+}
+
+/* Estado de error para la caja de vista previa */
+.preview-box.has-error {
+    border: 2px dashed #dc2626 !important;
+    background-color: #fef2f2 !important;
+}
+
+/* Texto de error en la vista previa */
+.preview-box.has-error #previewText {
+    color: #dc2626 !important;
+    font-weight: 600;
+}
+
+/* Icono de error en la vista previa */
+.preview-box.has-error #previewIcon {
+    color: #dc2626 !important;
+}
+
+/* 1. Mantener la alineación horizontal en las filas de redes sociales */
+.social-row.form-group {
+    flex-direction: row;
+}
+
+/* 2. Quitar márgenes al label dentro del checkbox para alinear perfectamente el texto */
+.social-check label {
+    margin: 0;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Icono de visibilidad de contraseña */
+.toggle-password {
+    color: #9ca3af;
+    font-size: 1.2rem;
+    cursor: pointer;
+    margin-left: 0.5rem;
+    transition: color 0.2s ease;
+}
+
+.toggle-password:hover {
+    color: var(--accent-orange, #f97316);
+}
+
+/* --- PASO 5 FACTURACIÓN --- */
+.billing-toggle-container {
+    margin-bottom: 0.8rem;
+}
+
+.bold-label {
+    font-weight: 700 !important;
+    color: var(--text-main, #0c3866);
+}
+
+.section-subtext {
+    font-size: 0.82rem;
+    color: #64748b;
+    margin-top: 0.2rem;
+    margin-left: 1.8rem;
+}
+
+.file-note {
+    font-size: 0.75rem;
+    color: #64748b;
+    margin-top: 0.35rem;
+    display: block;
+}
+
+.hidden-field {
+    display: none !important;
+}
+
+.form-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+    /* Alinea las cuatro etiquetas exactamente a la misma altura */
+}
+
+/* Responsivo: en pantallas pequeñas se apilan en 1 columna */
+@media (max-width: 768px) {
+    .form-grid-4 {
+        grid-template-columns: 1fr;
+    }
 }

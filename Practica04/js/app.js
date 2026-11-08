@@ -1,5 +1,4 @@
 console.log("Hola Mundo, desde JavaScript");
-console.log("MecaGest - Sistema de Registro con Alerta de Envío Simulado");
 
 document.addEventListener("DOMContentLoaded", () => {
     // Elementos del Stepper
@@ -27,6 +26,19 @@ document.addEventListener("DOMContentLoaded", () => {
     const groupTel = document.getElementById("groupTel");
     const errorTelMsg = document.getElementById("errorTelMsg");
 
+    // Redes Sociales y QR (Paso 2)
+    const checkFacebook = document.getElementById("checkFacebook");
+    const urlFacebook = document.getElementById("urlFacebook");
+    const groupFacebook = document.getElementById("groupFacebook");
+    const errorFacebookMsg = document.getElementById("errorFacebookMsg");
+    const checkLinkedIn = document.getElementById("checkLinkedIn");
+    const urlLinkedIn = document.getElementById("urlLinkedIn");
+    const groupLinkedIn = document.getElementById("groupLinkedIn");
+    const errorLinkedInMsg = document.getElementById("errorLinkedInMsg");
+    const groupWhatsApp = document.getElementById("groupWhatsApp");
+    const errorWhatsAppMsg = document.getElementById("errorWhatsAppMsg");
+    const checkWhatsApp = document.getElementById("checkWhatsApp");
+
     // Paso 3 (Acceso)
     const inputUsuario = document.getElementById("usuario");
     const groupUsuario = document.getElementById("groupUsuario");
@@ -35,10 +47,12 @@ document.addEventListener("DOMContentLoaded", () => {
     const inputContrasena = document.getElementById("contrasena");
     const groupContrasena = document.getElementById("groupContrasena");
     const errorContrasenaMsg = document.getElementById("errorContrasenaMsg");
+    const toggleContrasena = document.getElementById("toggleContrasena");
 
     const inputConfirmarContrasena = document.getElementById("confirmarContrasena");
     const groupConfirmarContrasena = document.getElementById("groupConfirmarContrasena");
     const errorConfirmarContrasenaMsg = document.getElementById("errorConfirmarContrasenaMsg");
+    const toggleConfirmarContrasena = document.getElementById("toggleConfirmarContrasena");
 
     // Paso 4 (Ubicación y Términos)
     const checkboxValidado = document.getElementById("validado");
@@ -47,6 +61,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Elementos del QR
     const inputQR = document.getElementById("whatsAppQR");
+    const previewBox = document.getElementById("previewBox");
     const previewImg = document.getElementById("previewImg");
     const previewText = document.getElementById("previewText");
     const previewIcon = document.getElementById("previewIcon");
@@ -54,13 +69,81 @@ document.addEventListener("DOMContentLoaded", () => {
     const fileNameLabel = document.getElementById("fileNameLabel");
     const btnRemoveFile = document.getElementById("btnRemoveFile");
 
+    // REFERENCIAS PASO 5 (FACTURACIÓN Y TÉRMINOS)
+    const checkFacturacion = document.getElementById("checkFacturacion");
+
+    const inputRFC = document.getElementById("rfc");
+    const groupRFC = document.getElementById("groupRFC");
+    const wrapperRFC = document.getElementById("wrapperRFC");
+    const errorRFCMsg = document.getElementById("errorRFCMsg");
+
+    const inputRazonSocial = document.getElementById("razonSocial");
+    const groupRazonSocial = document.getElementById("groupRazonSocial");
+    const wrapperRazonSocial = document.getElementById("wrapperRazonSocial");
+    const errorRazonSocialMsg = document.getElementById("errorRazonSocialMsg");
+
+    const selectRegimenFiscal = document.getElementById("regimenFiscal");
+    const groupRegimenFiscal = document.getElementById("groupRegimenFiscal");
+    const wrapperRegimenFiscal = document.getElementById("wrapperRegimenFiscal");
+    const errorRegimenFiscalMsg = document.getElementById("errorRegimenFiscalMsg");
+
+    const selectUsoCFDI = document.getElementById("usoCFDI");
+    const groupUsoCFDI = document.getElementById("groupUsoCFDI");
+    const wrapperUsoCFDI = document.getElementById("wrapperUsoCFDI");
+    const errorUsoCFDIMsg = document.getElementById("errorUsoCFDIMsg");
+
+    const inputCPFiscal = document.getElementById("cpFiscal");
+    const groupCPFiscal = document.getElementById("groupCPFiscal");
+    const wrapperCPFiscal = document.getElementById("wrapperCPFiscal");
+    const errorCPFiscalMsg = document.getElementById("errorCPFiscalMsg");
+
+    const inputConstanciaPDF = document.getElementById("constanciaPDF");
+    const groupConstanciaPDF = document.getElementById("groupConstanciaPDF");
+
     let currentStep = 1;
     const totalSteps = formSteps.length;
 
+    // ACTIVACIÓN DINÁMICA DE CAMPOS DE FACTURACIÓN
+    // ACTIVACIÓN DINÁMICA DE CAMPOS DE FACTURACIÓN
     // ==========================================
-    // 1. FUNCIONES DE VALIDACIÓN ESPECÍFICAS
-    // ==========================================
+    if (checkFacturacion) {
+        checkFacturacion.addEventListener("change", () => {
+            const enabled = checkFacturacion.checked;
+            const camposFacturacion = [
+                { input: inputRFC, wrapper: wrapperRFC, group: groupRFC },
+                { input: inputRazonSocial, wrapper: wrapperRazonSocial, group: groupRazonSocial },
+                { input: selectRegimenFiscal, wrapper: wrapperRegimenFiscal, group: groupRegimenFiscal },
+                { input: selectUsoCFDI, wrapper: wrapperUsoCFDI, group: groupUsoCFDI },
+                { input: inputCPFiscal, wrapper: wrapperCPFiscal, group: groupCPFiscal }
+            ];
 
+            camposFacturacion.forEach(({ input, wrapper, group }) => {
+                if (input) {
+                    input.disabled = !enabled;
+                    if (!enabled) input.value = "";
+                }
+                if (wrapper) {
+                    wrapper.classList.toggle("disabled-wrapper", !enabled);
+                }
+                if (group) {
+                    group.classList.remove("has-error");
+                    group.classList.toggle("hidden-field", !enabled); // <-- Línea agregada
+                }
+            });
+
+            if (inputConstanciaPDF) {
+                inputConstanciaPDF.disabled = !enabled;
+                if (!enabled) inputConstanciaPDF.value = "";
+            }
+            if (groupConstanciaPDF) {
+                groupConstanciaPDF.classList.remove("has-error");
+                groupConstanciaPDF.classList.toggle("hidden-field", !enabled); // <-- Línea agregada
+            }
+        });
+    }
+
+
+    // 1. FUNCIONES DE VALIDACIÓN ESPECÍFICAS
     function validarEdad() {
         if (!inputFecha) return { isValid: true };
         const valorFecha = inputFecha.value;
@@ -122,10 +205,104 @@ document.addEventListener("DOMContentLoaded", () => {
         const val = inputTel.value.trim();
         if (!val) return { isValid: false, message: "Este campo es obligatorio." };
 
+        const regexFormato = /^[0-9\s()+-]+$/;
+        if (!regexFormato.test(val)) {
+            return { isValid: false, message: "El formato contiene caracteres no válidos." };
+        }
+
         const digitos = val.replace(/\D/g, "");
         if (digitos.length < 10) {
             return { isValid: false, message: "Ingresa un número válido de al menos 10 dígitos." };
         }
+        return { isValid: true };
+    }
+
+    function vincularCheckboxInput(checkbox, input, group, errorMsg, funcValidacion) {
+        if (!checkbox || !input) return;
+
+        checkbox.addEventListener("change", () => {
+            if (checkbox.checked) {
+                input.disabled = false;
+                input.focus();
+            } else {
+                input.disabled = true;
+                input.value = "";
+                const group = input.closest(".form-group");
+                if (group) group.classList.remove("has-error");
+            }
+        });
+        input.addEventListener("input", () => {
+            if (checkbox.checked && funcionValidacion) {
+                const res = funcionValidacion();
+                if (!res.isValid) {
+                    if (group) group.classList.add("has-error");
+                    if (errorMsg) errorMsg.textContent = res.message;
+                } else {
+                    if (group) group.classList.remove("has-error");
+                }
+            }
+        });
+    }
+    vincularCheckboxInput(checkFacebook, urlFacebook, groupFacebook, errorFacebookMsg, validarURLFacebook);
+    vincularCheckboxInput(checkLinkedIn, urlLinkedIn, groupLinkedIn, errorLinkedInMsg, validarURLLinkedIn);
+
+    // Control específico para WhatsApp y QR
+    if (checkWhatsApp && inputQR) {
+        checkWhatsApp.addEventListener("change", () => {
+            if (checkWhatsApp.checked) {
+                inputQR.disabled = false;
+            } else {
+                inputQR.disabled = true;
+                if (groupWhatsApp) groupWhatsApp.classList.remove("has-error");
+                resetPreview();
+            }
+        });
+    }
+    // Validar URL de Facebook
+    function validarURLFacebook() {
+        if (!checkFacebook || !checkFacebook.checked || !urlFacebook) return { isValid: true };
+        const val = urlFacebook.value.trim();
+
+        if (!val) {
+            return { isValid: false, message: "Ingresa la URL de tu perfil de Facebook." };
+        }
+
+        // Expresión regular que exige protocolo (opcional), dominio facebook.com o fb.com y usuario/página
+        const regexFB = /^(https?:\/\/)?(www\.)?(facebook\.com|fb\.com)\/.+$/i;
+        if (!regexFB.test(val)) {
+            return { isValid: false, message: "Ingresa una URL válida de Facebook (ej. https://facebook.com/usuario)." };
+        }
+        return { isValid: true };
+    }
+
+    // Validar URL de LinkedIn
+    function validarURLLinkedIn() {
+        if (!checkLinkedIn || !checkLinkedIn.checked || !urlLinkedIn) return { isValid: true };
+        const val = urlLinkedIn.value.trim();
+
+        if (!val) {
+            return { isValid: false, message: "Ingresa la URL de tu perfil de LinkedIn." };
+        }
+
+        // Expresión regular que exige protocolo (opcional), dominio linkedin.com y usuario/perfil
+        const regexLinkedIn = /^(https?:\/\/)?(www\.)?linkedin\.com\/(in|company)\/.+$/i;
+        if (!regexLinkedIn.test(val)) {
+            return { isValid: false, message: "Ingresa una URL válida de LinkedIn (ej. https://linkedin.com/in/usuario)." };
+        }
+        return { isValid: true };
+    }
+
+    function validarWhatsApp() {
+        if (!checkWhatsApp || !checkWhatsApp.checked) return { isValid: true };
+
+        if (!inputQR || inputQR.files.length === 0) {
+            return { isValid: false, message: "Debe adjuntar una imagen con su código QR de WhatsApp." };
+        }
+
+        if (previewBox && previewBox.classList.contains("has-error")) {
+            return { isValid: false, message: "El archivo adjunto no es una imagen válida." };
+        }
+
         return { isValid: true };
     }
 
@@ -137,6 +314,19 @@ document.addEventListener("DOMContentLoaded", () => {
         return { isValid: true };
     }
 
+    function vincularTogglePassword(btnToggle, inputField) {
+        if (!btnToggle || !inputField) return;
+        btnToggle.addEventListener("click", () => {
+            const isPassword = inputField.getAttribute("type") === "password";
+            inputField.setAttribute("type", isPassword ? "text" : "password");
+            btnToggle.classList.toggle("ri-eye-line", isPassword);
+            btnToggle.classList.toggle("ri-eye-off-line", !isPassword);
+        });
+    }
+
+    vincularTogglePassword(toggleContrasena, inputContrasena);
+    vincularTogglePassword(toggleConfirmarContrasena, inputConfirmarContrasena);
+
     function validarContrasenas() {
         if (!inputContrasena || !inputConfirmarContrasena) return { resPass: { isValid: true }, resConfirm: { isValid: true } };
 
@@ -146,20 +336,28 @@ document.addEventListener("DOMContentLoaded", () => {
         let resPass = { isValid: true, message: "" };
         let resConfirm = { isValid: true, message: "" };
 
-        if (!pass) resPass = { isValid: false, message: "Este campo es obligatorio." };
-        if (!confirm) resConfirm = { isValid: false, message: "Este campo es obligatorio." };
+        if (!pass) {
+            resPass = { isValid: false, message: "Este campo es obligatorio." };
+        } else if (/\s/.test(pass)) {
+            resPass = { isValid: false, message: "La contraseña no debe contener espacios." };
+        } else if (pass.length < 6) {
+            resPass = { isValid: false, message: "La contraseña debe tener al menos 6 caracteres." };
+        } else if (!/[A-Z]/.test(pass)) {
+            resPass = { isValid: false, message: "Debe contener al menos una letra mayúscula." };
+        } else if (!/[^a-zA-Z0-9\s]/.test(pass)) {
+            resPass = { isValid: false, message: "Debe incluir al menos un símbolo especial (ej. @, #, $, !)." };
+        }
 
-        if (pass && confirm && pass !== confirm) {
+        if (!confirm) {
+            resConfirm = { isValid: false, message: "Este campo es obligatorio." };
+        } else if (pass && confirm && pass !== confirm) {
             resConfirm = { isValid: false, message: "Las contraseñas no coinciden." };
         }
 
         return { resPass, resConfirm };
     }
 
-    // ==========================================
     // 2. LISTENERS EN TIEMPO REAL
-    // ==========================================
-
     if (inputFecha) {
         inputFecha.addEventListener("change", () => {
             const res = validarEdad();
@@ -242,10 +440,41 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // ==========================================
-    // 3. CAMBIO DE PASOS Y VALIDACIÓN INTEGRADA
-    // ==========================================
+    // FUNCIONES DE VALIDACIÓN PASO 5
+    function validarRFC() {
+        if (!checkFacturacion || !checkFacturacion.checked) return { isValid: true };
+        const val = inputRFC ? inputRFC.value.trim().toUpperCase() : "";
 
+        if (!val) return { isValid: false, message: "Este campo es obligatorio." };
+
+        // Formato RFC Persona Física (13 car.) o Moral (12 car.)
+        const regexRFC = /^[A-Z&Ñ]{3,4}\d{6}[A-Z0-9]{3}$/i;
+        if (!regexRFC.test(val)) {
+            return { isValid: false, message: "Ingresa un RFC válido (12 o 13 caracteres alfa-numéricos)." };
+        }
+        return { isValid: true };
+    }
+
+    function validarCPFiscal() {
+        if (!checkFacturacion || !checkFacturacion.checked) return { isValid: true };
+        const val = inputCPFiscal ? inputCPFiscal.value.trim() : "";
+
+        if (!val) return { isValid: false, message: "Este campo es obligatorio." };
+        if (!/^\d{5}$/.test(val)) {
+            return { isValid: false, message: "Ingresa un código postal fiscal válido de 5 dígitos." };
+        }
+        return { isValid: true };
+    }
+    function validarConstanciaPDF() {
+        if (!checkFacturacion || !checkFacturacion.checked || !inputConstanciaPDF) return { isValid: true };
+        const file = inputConstanciaPDF.files[0];
+        if (file && file.type !== "application/pdf") {
+            return { isValid: false, message: "El archivo adjunto debe ser en formato PDF." };
+        }
+        return { isValid: true };
+    }
+
+    // 3. CAMBIO DE PASOS Y VALIDACIÓN INTEGRADA
     function goToStep(stepIndex) {
         if (stepIndex < 1 || stepIndex > totalSteps) return;
 
@@ -339,6 +568,35 @@ document.addEventListener("DOMContentLoaded", () => {
                 if (errorTelMsg) errorTelMsg.textContent = resTel.message;
                 isStepValid = false;
             }
+
+            // Validar Facebook si la casilla está marcada
+            const resFB = validarURLFacebook();
+            if (!resFB.isValid) {
+                if (groupFacebook) groupFacebook.classList.add("has-error");
+                if (errorFacebookMsg) errorFacebookMsg.textContent = resFB.message;
+                isStepValid = false;
+            } else {
+                if (groupFacebook) groupFacebook.classList.remove("has-error");
+            }
+
+            // Validar LinkedIn si la casilla está marcada
+            const resLinkedIn = validarURLLinkedIn();
+            if (!resLinkedIn.isValid) {
+                if (groupLinkedIn) groupLinkedIn.classList.add("has-error");
+                if (errorLinkedInMsg) errorLinkedInMsg.textContent = resLinkedIn.message;
+                isStepValid = false;
+            } else {
+                if (groupLinkedIn) groupLinkedIn.classList.remove("has-error");
+            }
+            // Validar WhatsApp si la casilla está marcada
+            const resWA = validarWhatsApp();
+            if (!resWA.isValid) {
+                if (groupWhatsApp) groupWhatsApp.classList.add("has-error");
+                if (errorWhatsAppMsg) errorWhatsAppMsg.textContent = resWA.message;
+                isStepValid = false;
+            } else {
+                if (groupWhatsApp) groupWhatsApp.classList.remove("has-error");
+            }
         }
 
         // Paso 3
@@ -355,25 +613,68 @@ document.addEventListener("DOMContentLoaded", () => {
                 if (groupContrasena) groupContrasena.classList.add("has-error");
                 if (errorContrasenaMsg) errorContrasenaMsg.textContent = resPass.message;
                 isStepValid = false;
+            } else {
+                if (groupContrasena) groupContrasena.classList.remove("has-error");
             }
 
             if (!resConfirm.isValid) {
                 if (groupConfirmarContrasena) groupConfirmarContrasena.classList.add("has-error");
                 if (errorConfirmarContrasenaMsg) errorConfirmarContrasenaMsg.textContent = resConfirm.message;
                 isStepValid = false;
+            } else {
+                if (groupConfirmarContrasena) groupConfirmarContrasena.classList.remove("has-error");
             }
         }
 
-        // Paso 4
-        if (step === 4) {
+        if (step === 5) {
+            if (checkFacturacion && checkFacturacion.checked) {
+                const resRFC = validarRFC();
+                if (!resRFC.isValid) {
+                    if (groupRFC) groupRFC.classList.add("has-error");
+                    if (errorRFCMsg) errorRFCMsg.textContent = resRFC.message;
+                    isStepValid = false;
+                } else if (groupRFC) groupRFC.classList.remove("has-error");
+
+                if (inputRazonSocial && !inputRazonSocial.value.trim()) {
+                    if (groupRazonSocial) groupRazonSocial.classList.add("has-error");
+                    isStepValid = false;
+                } else if (groupRazonSocial) groupRazonSocial.classList.remove("has-error");
+
+                if (selectRegimenFiscal && !selectRegimenFiscal.value) {
+                    if (groupRegimenFiscal) groupRegimenFiscal.classList.add("has-error");
+                    isStepValid = false;
+                } else if (groupRegimenFiscal) groupRegimenFiscal.classList.remove("has-error");
+
+                if (selectUsoCFDI && !selectUsoCFDI.value) {
+                    if (groupUsoCFDI) groupUsoCFDI.classList.add("has-error");
+                    isStepValid = false;
+                } else if (groupUsoCFDI) groupUsoCFDI.classList.remove("has-error");
+
+                const resCP = validarCPFiscal();
+                if (!resCP.isValid) {
+                    if (groupCPFiscal) groupCPFiscal.classList.add("has-error");
+                    if (errorCPFiscalMsg) errorCPFiscalMsg.textContent = resCP.message;
+                    isStepValid = false;
+                } else if (groupCPFiscal) groupCPFiscal.classList.remove("has-error");
+
+                const resPDF = validarConstanciaPDF();
+                if (!resPDF.isValid) {
+                    if (groupConstanciaPDF) groupConstanciaPDF.classList.add("has-error");
+                    if (errorConstanciaPDFMsg) errorConstanciaPDFMsg.textContent = resPDF.message;
+                    isStepValid = false;
+                } else if (groupConstanciaPDF) groupConstanciaPDF.classList.remove("has-error");
+            }
+
+            // Validación obligatoria de Términos y Condiciones en el último paso
             if (checkboxValidado && !checkboxValidado.checked) {
                 if (groupTerms) groupTerms.classList.add("has-error");
-                if (errorTermsMsg) errorTermsMsg.textContent = "Debe aceptar términos y condiciones antes de continuar.";
+                if (errorTermsMsg) errorTermsMsg.textContent = "Debes aceptar los términos y condiciones.";
                 isStepValid = false;
             } else if (groupTerms) {
                 groupTerms.classList.remove("has-error");
             }
         }
+
 
         // Mostrar u ocultar alerta de error roja
         if (!isStepValid) {
@@ -386,14 +687,10 @@ document.addEventListener("DOMContentLoaded", () => {
         } else {
             if (currentAlertBanner) currentAlertBanner.style.display = "none";
         }
-
         return isStepValid;
     }
 
-    // ==========================================
     // 4. MANEJADORES DE EVENTOS DE BOTONES
-    // ==========================================
-
     progressSteps.forEach(stepBtn => {
         stepBtn.addEventListener("click", () => {
             const targetStep = parseInt(stepBtn.getAttribute("data-step"));
@@ -433,22 +730,62 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    // ==========================================
+    // LIMPIAR SOLO LOS CAMPOS DEL PASO ACTUAL
+    // ==========================================
     if (btnStepReset) {
         btnStepReset.addEventListener("click", () => {
-            form.reset();
-            document.querySelectorAll(".form-group").forEach(g => g.classList.remove("has-error"));
-            document.querySelectorAll(".alert-banner").forEach(b => {
-                b.style.display = "none";
-                b.classList.remove("alert-warning");
-                b.innerHTML = `<i class="ri-alert-line"></i> Completa los campos obligatorios antes de continuar.`;
+            // 1. Obtener el contenedor del paso activo
+            const currentStepContainer = document.querySelector(`.form-step[data-step="${currentStep}"]`);
+            if (!currentStepContainer) return;
+
+            // 2. Limpiar valores de los inputs, selects y textareas dentro del paso actual
+            const inputs = currentStepContainer.querySelectorAll("input, select, textarea");
+            inputs.forEach(input => {
+                if (input.type === "checkbox" || input.type === "radio") {
+                    input.checked = false;
+                } else {
+                    input.value = "";
+                }
             });
 
-            if (contenedorMensaje) {
+            // 3. Remover clases de error en los grupos del paso actual
+            currentStepContainer.querySelectorAll(".form-group").forEach(g => g.classList.remove("has-error"));
+
+            // 4. Ocultar la alerta superior del paso actual
+            const currentAlertBanner = currentStepContainer.querySelector(".alert-banner");
+            if (currentAlertBanner) {
+                currentAlertBanner.style.display = "none";
+                currentAlertBanner.classList.remove("alert-warning");
+                currentAlertBanner.innerHTML = `<i class="ri-alert-line"></i> Completa los campos obligatorios antes de continuar.`;
+            }
+
+            // 5. Ajustes específicos según el paso activo
+            if (currentStep === 1 && contenedorMensaje) {
                 contenedorMensaje.textContent = "Selecciona una fecha para calcular tu edad.";
                 contenedorMensaje.style.color = "#64748b";
             }
-            resetPreview();
-            goToStep(1);
+
+            if (currentStep === 2) {
+                if (urlFacebook) urlFacebook.disabled = true;
+                if (urlLinkedIn) urlLinkedIn.disabled = true;
+                if (inputQR) inputQR.disabled = true;
+                resetPreview();
+            }
+
+            if (currentStep === 3) {
+                if (inputContrasena) inputContrasena.setAttribute("type", "password");
+                if (inputConfirmarContrasena) inputConfirmarContrasena.setAttribute("type", "password");
+
+                if (toggleContrasena) {
+                    toggleContrasena.classList.remove("ri-eye-line");
+                    toggleContrasena.classList.add("ri-eye-off-line");
+                }
+                if (toggleConfirmarContrasena) {
+                    toggleConfirmarContrasena.classList.remove("ri-eye-line");
+                    toggleConfirmarContrasena.classList.add("ri-eye-off-line");
+                }
+            }
         });
     }
 
@@ -457,6 +794,26 @@ document.addEventListener("DOMContentLoaded", () => {
         inputQR.addEventListener("change", (e) => {
             const file = e.target.files[0];
             if (file) {
+                if (!file.type.startsWith("image/")) { // Verificar si el archivo es una imagen válida
+                    // Mostrar estado de error en rojo
+                    if (previewBox) previewBox.classList.add("has-error");
+                    previewImg.src = "";
+                    previewImg.style.display = "none";
+                    if (previewIcon) previewIcon.style.display = "block";
+
+                    if (previewText) {
+                        previewText.textContent = "No se puede mostrar el archivo seleccionado";
+                        previewText.style.display = "block";
+                    }
+
+                    if (fileNameLabel && fileInfoContainer) {
+                        fileNameLabel.textContent = `Archivo: ${file.name}`;
+                        fileInfoContainer.style.display = "flex";
+                    }
+                    return;
+                }
+                // Archivo válido: procesar la imagen
+                if (previewBox) previewBox.classList.remove("has-error");
                 const reader = new FileReader();
                 reader.addEventListener("load", function () {
                     previewImg.src = this.result;
@@ -482,12 +839,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function resetPreview() {
         if (inputQR) inputQR.value = "";
+        if (previewBox) previewBox.classList.remove("has-error");
+
         if (previewImg) {
             previewImg.src = "";
             previewImg.style.display = "none";
         }
         if (previewIcon) previewIcon.style.display = "block";
-        if (previewText) previewText.style.display = "block";
+        if (previewText) {
+            previewText.textContent = "Ningún archivo seleccionado";
+            previewText.style.display = "block";
+        }
         if (fileInfoContainer) fileInfoContainer.style.display = "none";
     }
 });
