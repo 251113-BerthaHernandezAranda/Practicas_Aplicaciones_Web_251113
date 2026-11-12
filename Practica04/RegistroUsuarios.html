@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MecaGest: Formulario de Registro de Nuevos Usuarios - 251113</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet" />
+</head>
+
+<body>
+    <header class="main-header">
+        <div class="header-container">
+            <div class="header-info">
+                <!--<h1 class="brand-title">MecaGest <span class="brand-highlight">Desktop</span></h1>-->
+                <h1 class="brand-title">MecaGest</h1>
+                <h2 class="section-title">Registro de nuevos usuarios</h2>
+                <p class="header-desc">
+                    Complete los campos para solicitar una cuenta en el sistema.
+                </p>
+                <div class="header-badges">
+                    <span class="badge">HTML5 semántico</span>
+                    <span class="badge">CSS puro</span>
+                    <span class="badge">JavaScript - Práctica 04</span>
+                </div>
+            </div>
+
+            <div class="header-card">
+                <div class="logo-box">
+                    <div class="icon-wrapper">
+                        <i class="ri-car-fill icon-car"></i>
+                        <i class="ri-settings-4-fill icon-gear"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h3>SGTM</h3>
+                        <span>SOFT4CDEV</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- BARRA DE NAVEGACIÓN DE 4 BOTONES -->
+    <nav class="module-nav" aria-label="Módulos del sistema">
+        <a href="registroUsuarios.html" class="nav-pill active">
+            <i class="ri-user-add-line"></i> Registro de usuarios
+        </a>
+        <a href="proximas_citas.html" class="nav-pill">
+            <i class="ri-calendar-check-line"></i> Próximas citas
+        </a>
+        <a href="configuracion.html" class="nav-pill">
+            <i class="ri-settings-3-line"></i> Configuración
+        </a>
+        <a href="salidas_almacen.html" class="nav-pill">
+            <i class="ri-tools-line"></i> Salidas de almacén
+        </a>
+    </nav>
+
+    <!-- TÍTULO DEL MÓDULO ACTIVO -->
+    <section class="module-header">
+        <div>
+            <span class="module-kicker">MÓDULOS DE PRÁCTICA • MECAGEST</span>
+            <h2 class="module-title">Registro de usuarios</h2>
+            <p class="module-subtitle">Completa los 5 pasos del formulario con validaciones en tiempo real.</p>
+        </div>
+    </section>
+
+    <main>
+        <form id="registroForm" action="" method="" novalidate>
+            <!-- LÍNEA DE PROGRESO DE PASOS -->
+            <div class="form-progress">
+                <div class="progress-step active" data-step="1">
+                    <span class="step-num">01</span>
+                    <span class="step-text">Datos Personales</span>
+                </div>
+                <div class="progress-step" data-step="2">
+                    <span class="step-num">02</span>
+                    <span class="step-text">Datos de contacto</span>
+                </div>
+                <div class="progress-step" data-step="3">
+                    <span class="step-num">03</span>
+                    <span class="step-text">Datos de acceso</span>
+                </div>
+                <div class="progress-step" data-step="4">
+                    <span class="step-num">04</span>
+                    <span class="step-text">Datos de ubicación</span>
+                </div>
+                <div class="progress-step" data-step="5">
+                    <span class="step-num">05</span>
+                    <span class="step-text">Facturación Opcional</span>
+                </div>
+            </div>
+
+            <!-- PASO 1: DATOS PERSONALES -->
+            <div class="form-step active" data-step="1">
+                <!-- Alerta superior que se muestra si hay errores -->
+                <div id="alertBanner" class="alert-banner" style="display: none;">
+                    <i class="ri-alert-line"></i> Completa los campos obligatorios antes de continuar.
+                </div>
+                <fieldset class="form-grid">
+
+                    <legend>Datos Personales</legend>
+
+                    <div class="form-group">
+                        <label for="tituloCortesia">Título de Cortesía:</label>
+                        <div class="input-wrapper">
+                            <i class="ri-user-shared-line input-icon"></i>
+                            <select id="tituloCortesia">
+                                <option value="">Selecciona una opción</option>
+                                <option>Sr.</option>
+                                <option>Sra.</option>
+                                <option>Srita.</option>
+                                <option>Ing.</option>
+                                <option>Dr.</option>
+                                <option>Mtro.</option>
+                                <option>Ninguno</option>
+                            </select>
+                        </div>
+                        <span class="error-message">Este campo es obligatorio.</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="nombre">Nombre <span class="required-star">*</span></label>
+                        <div class="input-wrapper">
+                            <i class="ri-user-3-line input-icon"></i>
+                            <input type="text" id="nombre" placeholder="Bertha" required>
+                        </div>
+                        <span class="error-message">Este campo es obligatorio.</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="apPaterno">Apellido Paterno <span class="required-star">*</span></label>
+                        <div class="input-wrapper">
+                            <i class="ri-user-line input-icon"></i>
+                            <input type="text" id="apPaterno" placeholder="Hernández" required>
+                        </div>
+                        <span class="error-message">Este campo es obligatorio.</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="apMaterno">Apellido Materno</label>
+                        <div class="input-wrapper">
+                            <i class="ri-user-line input-icon"></i>
+                            <input type="text" id="apMaterno" placeholder="Aranda">
+                        </div>
+                        <span class="error-message">Este campo es obligatorio.</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="genero">Género</label>
+                        <div class="input-wrapper">
+                            <i class="ri-genderless-line input-icon"></i>
+                            <select id="genero">
+                                <option value="">Selecciona una opción</option>
+                                <option value="F">Femenino</option>
+                                <option value="M">Masculino</option>
+                                <option value="X">Prefiero no decirlo</option>
+                            </select>
+                        </div>
+                        <span class="error-message">Este campo es obligatorio.</span>
+                    </div>
+
+                    <div class="form-group full-width" id="groupFechaNacimiento">
+                        <label for="fechaNacimiento">Fecha de Nacimiento <span class="required-star">*</span></label>
+                        <div class="input-wrapper">
+                            <i class="ri-calendar-line input-icon"></i>
+                            <input type="date" id="fechaNacimiento" required>
+                        </div>
+                        <span class="error-message" id="errorFechaMsg">Este campo es obligatorio.</span>
+                        <div id="mensajeEdadBox" class="info-box">
+                            Selecciona una fecha para calcular tu edad.
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+
+            <!-- PASO 2: DATOS DE CONTACTO -->
+            <div class="form-step" data-step="2">
+                <fieldset class="form-grid">
+                    <legend>Datos de Contacto</legend>
+
+                    <div class="form-group" id="groupEmail">
+                        <label for="email">Correo electrónico <span class="required-star">*</span></label>
+                        <div class="input-wrapper">
+                            <i class="ri-mail-line input-icon"></i>
+                            <input type="email" id="email" placeholder="pablo.es@gmail.com" required>
+                        </div>
+                        <span class="error-message" id="errorEmailMsg">Este campo es obligatorio.</span>
+                    </div>
+
+                    <div class="form-group" id="groupTel">
+                        <label for="numTelefonico">Número telefónico <span class="required-star">*</span></label>
+                        <div class="input-wrapper">
+                            <i class="ri-phone-line input-icon"></i>
+                            <input type="tel" id="numTelefonico" placeholder="(+52)777-777-77-77" required
+                                oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                        </div>
+                        <span class="error-message" id="errorTelMsg">Este campo es obligatorio.</span>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label class="section-sublabel">Horario preferido de contacto</label>
+                        <div class="time-range-grid">
+                            <div class="form-group">
+                                <label for="horarioContactoInicio" class="sub-label">Desde</label>
+                                <div class="input-wrapper">
+                                    <i class="ri-time-line input-icon"></i>
+                                    <input type="time" id="horarioContactoInicio" value="15:00">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="horarioContactoFin" class="sub-label">Hasta</label>
+                                <div class="input-wrapper">
+                                    <i class="ri-time-line input-icon"></i>
+                                    <input type="time" id="horarioContactoFin" value="19:00">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label class="section-sublabel">Redes sociales y mensajería</label>
+                    </div>
+
+                    <div class="social-section-grid full-width">
+                        <div class="social-inputs-col">
+                            <div class="social-row form-group" id="groupFacebook">
+                                <div class="social-check">
+                                    <input type="checkbox" id="checkFacebook">
+                                    <label for="checkFacebook">Facebook</label>
+                                </div>
+                                <div class="social-input-container flex-grow">
+                                    <div class="input-wrapper">
+                                        <i class="ri-facebook-circle-line input-icon"></i>
+                                        <input type="url" id="urlFacebook" placeholder="https://facebook.com/usuario"
+                                            disabled>
+                                    </div>
+                                    <span class="error-message" id="errorFacebookMsg">Ingresar URL de su perfil si
+                                        seleccionó Facebook.</span>
+                                </div>
+                            </div>
+
+                            <div class="social-row form-group" id="groupLinkedIn">
+                                <div class="social-check">
+                                    <input type="checkbox" id="checkLinkedIn">
+                                    <label for="checkLinkedIn">LinkedIn</label>
+                                </div>
+                                <div class="social-input-container flex-grow">
+                                    <div class="input-wrapper">
+                                        <i class="ri-linkedin-box-line input-icon"></i>
+                                        <input type="url" id="urlLinkedIn" placeholder="https://linkedin.com/in/usuario"
+                                            disabled>
+                                    </div>
+                                    <span class="error-message" id="errorLinkedInMsg">Ingresar URL de su perfil si
+                                        seleccionó LinkedIn.</span>
+                                </div>
+                            </div>
+
+                            <div class="social-row align-start form-group" id="groupWhatsApp">
+                                <div class="social-check">
+                                    <input type="checkbox" id="checkWhatsApp">
+                                    <label for="checkWhatsApp">WhatsApp</label>
+                                </div>
+                                <div class="qr-upload-group flex-grow">
+                                    <label class="sub-label">Adjuntar QR</label>
+                                    <div class="file-custom-container">
+                                        <input type="file" id="whatsAppQR" accept="image/*" disabled>
+                                    </div>
+                                    <span class="error-message" id="errorWhatsAppMsg">Debe adjuntar una imagen del
+                                        código QR si seleccionó WhatsApp.</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="whatsapp-preview-card">
+                            <div class="preview-header">
+                                <span class="preview-badge-icon"><i class="ri-layout-grid-fill"></i></span>
+                                <strong class="preview-title">Vista previa de WhatsApp</strong>
+                            </div>
+                            <p class="preview-description">Selecciona un archivo de imagen para visualizar tu código QR.
+                            </p>
+
+                            <div class="preview-box" id="previewBox">
+                                <i class="ri-image-add-line placeholder-icon" id="previewIcon"></i>
+                                <span id="previewText">Ningún archivo seleccionado</span>
+                                <img id="previewImg" src="" alt="Vista previa del QR" style="display: none;">
+                            </div>
+
+                            <div id="fileInfoContainer"
+                                style="display: none; flex-direction: column; gap: 0.5rem; margin-bottom: 1rem; align-items: flex-start;">
+                                <span id="fileNameLabel" style="font-size: 0.78rem; color: #64748b;">Archivo: </span>
+                                <button type="button" id="btnRemoveFile" class="btn-remove-file">
+                                    <i class="ri-close-line"></i> Quitar archivo
+                                </button>
+                            </div>
+                            <span class="preview-footer-note">Solo vista previa local; no se envía al servidor.</span>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+
+            <!-- PASO 3: DATOS DE ACCESO -->
+            <div class="form-step" data-step="3">
+                <!-- Alerta superior que se muestra si hay errores -->
+                <div class="alert-banner" style="display: none;">
+                    <i class="ri-alert-line"></i> Completa los campos obligatorios antes de continuar.
+                </div>
+
+                <fieldset class="form-grid">
+                    <legend>Datos de Acceso</legend>
+
+                    <!-- Usuario: Ocupa toda la fila (full-width) -->
+                    <div class="form-group full-width" id="groupUsuario">
+                        <label for="usuario">Usuario <span class="required-star">*</span></label>
+                        <div class="input-wrapper">
+                            <i class="ri-user-settings-line input-icon"></i>
+                            <input type="text" id="usuario" placeholder="berthahernandez" required>
+                        </div>
+                        <span class="caracteres">Utiliza al menos 4 caracteres</span>
+                        <span class="error-message" id="errorUsuarioMsg">Este campo es obligatorio.</span>
+                    </div>
+
+                    <!-- Contraseña: Columna izquierda -->
+                    <div class="form-group" id="groupContrasena">
+                        <label for="contrasena">Contraseña <span class="required-star">*</span></label>
+                        <div class="input-wrapper">
+                            <i class="ri-lock-line input-icon"></i>
+                            <input type="password" id="contrasena" placeholder="******" required>
+                            <i class="ri-eye-off-line toggle-password" id="toggleContrasena"
+                                title="Mostrar/Ocultar contraseña"></i>
+                        </div>
+                        <span class="error-message" id="errorContrasenaMsg">Este campo es obligatorio.</span>
+                    </div>
+
+                    <!-- Confirmar Contraseña: Columna derecha -->
+                    <div class="form-group" id="groupConfirmarContrasena">
+                        <label for="confirmarContrasena">Confirmar contraseña <span
+                                class="required-star">*</span></label>
+                        <div class="input-wrapper">
+                            <i class="ri-lock-password-line input-icon"></i>
+                            <input type="password" id="confirmarContrasena" placeholder="******" required>
+                            <i class="ri-eye-off-line toggle-password" id="toggleConfirmarContrasena"
+                                title="Mostrar/Ocultar contraseña"></i>
+                        </div>
+                        <span class="error-message" id="errorConfirmarContrasenaMsg">Este campo es obligatorio.</span>
+                    </div>
+                </fieldset>
+            </div>
+
+            <!-- PASO 4: DATOS DE UBICACIÓN -->
+            <div class="form-step" data-step="4">
+                <!-- Alerta superior que se muestra si hay errores -->
+                <div class="alert-banner" style="display: none;">
+                    <i class="ri-alert-line"></i> Completa los campos obligatorios antes de continuar.
+                </div>
+
+                <fieldset class="form-grid">
+                    <legend>Datos de Ubicación</legend>
+
+                    <div class="form-group full-width" id="groupDireccion">
+                        <label for="direccion">Dirección <span class="required-star">*</span></label>
+                        <div class="input-wrapper">
+                            <i class="ri-map-pin-line input-icon"></i>
+                            <input type="text" id="direccion" placeholder="Calle, Número, Colonia" required>
+                        </div>
+                        <span class="error-message" id="errorDireccionMsg">Este campo es obligatorio.</span>
+                    </div>
+
+                    <div class="form-group" id="groupPais">
+                        <label for="pais">País <span class="required-star">*</span></label>
+                        <div class="input-wrapper">
+                            <i class="ri-earth-line input-icon"></i>
+                            <input type="text" id="pais" list="listPaises" placeholder="México" required>
+                        </div>
+                        <datalist id="listPaises"></datalist>
+                        <span class="error-message" id="errorPaisMsg">Este campo es obligatorio.</span>
+                    </div>
+
+                    <div class="form-group" id="groupEstado">
+                        <label for="estado">Estado <span class="required-star">*</span></label>
+                        <div class="input-wrapper">
+                            <i class="ri-building-4-line input-icon"></i>
+                            <input type="text" id="estado" list="listEstados" placeholder="Ciudad de México" required>
+                        </div>
+                        <datalist id="listEstados"></datalist>
+                        <span class="error-message" id="errorEstadoMsg">Este campo es obligatorio.</span>
+                    </div>
+
+                    <div class="form-group" id="groupCiudad">
+                        <label for="ciudad">Ciudad <span class="required-star">*</span></label>
+                        <div class="input-wrapper">
+                            <i class="ri-community-line input-icon"></i>
+                            <input type="text" id="ciudad" list="listCiudades" placeholder="Ciudad de México" required>
+                        </div>
+                        <datalist id="listCiudades"></datalist>
+                        <span class="error-message" id="errorCiudadMsg">Este campo es obligatorio.</span>
+                    </div>
+
+                    <div class="form-group" id="groupCodigoPostal">
+                        <label for="codigoPostal">Código Postal <span class="required-star">*</span></label>
+                        <div class="input-wrapper">
+                            <i class="ri-pushpin-line input-icon"></i>
+                            <input type="text" id="codigoPostal" list="listCP" placeholder="01234" required>
+                        </div>
+                        <datalist id="listCP"></datalist>
+                        <span class="error-message" id="errorCodigoPostalMsg">Este campo es obligatorio.</span>
+                    </div>
+                </fieldset>
+            </div>
+
+            <!-- PASO 5: DATOS DE FACTURACIÓN Y FINALIZACIÓN -->
+            <div class="form-step" data-step="5">
+                <div class="alert-banner" style="display: none;">
+                    <i class="ri-alert-line"></i> Completa los campos obligatorios antes de continuar.
+                </div>
+
+                <fieldset class="form-grid">
+                    <legend>Datos de Facturación</legend>
+
+                    <!-- Activar / Desactivar Facturación Opcional -->
+                    <div class="full-width billing-toggle-container">
+                        <div class="inline-group">
+                            <input type="checkbox" id="checkFacturacion">
+                            <label for="checkFacturacion" class="inline-label bold-label">Deseo proporcionar datos de
+                                facturación</label>
+                        </div>
+                        <p class="section-subtext">Esta etapa es opcional. Si no necesitas facturación, puedes finalizar
+                            sin llenar estos campos.</p>
+                    </div>
+
+                    <!-- RFC -->
+                    <div class="form-group hidden-field" id="groupRFC">
+                        <label for="rfc">RFC <span class="required-star">*</span></label>
+                        <div class="input-wrapper disabled-wrapper" id="wrapperRFC">
+                            <i class="ri-article-line input-icon"></i>
+                            <input type="text" id="rfc" placeholder="Ej. ABCD010203XYZ" maxlength="13"
+                                style="text-transform: uppercase;" disabled>
+                        </div>
+                        <span class="error-message" id="errorRFCMsg">Este campo es obligatorio.</span>
+                    </div>
+
+                    <!-- Nombre o Razón Social -->
+                    <div class="form-group hidden-field" id="groupRazonSocial">
+                        <label for="razonSocial">Nombre o razón social <span class="required-star">*</span></label>
+                        <div class="input-wrapper disabled-wrapper" id="wrapperRazonSocial">
+                            <i class="ri-building-line input-icon"></i>
+                            <input type="text" id="razonSocial" placeholder="Nombre para facturación" disabled>
+                        </div>
+                        <span class="error-message" id="errorRazonSocialMsg">Este campo es obligatorio.</span>
+                    </div>
+
+                    <!-- Régimen Fiscal -->
+                    <div class="form-group hidden-field" id="groupRegimenFiscal">
+                        <label for="regimenFiscal">Régimen fiscal <span class="required-star">*</span></label>
+                        <div class="input-wrapper disabled-wrapper" id="wrapperRegimenFiscal">
+                            <i class="ri-file-list-line input-icon"></i>
+                            <select id="regimenFiscal" disabled>
+                                <option value="" selected disabled>Seleccionar régimen</option>
+                                <option value="601">601 - General de Ley Personas Morales</option>
+                                <option value="605">605 - Sueldos y Salarios e Ingresos Asimilados a Salarios</option>
+                                <option value="606">606 - Arrendamiento</option>
+                                <option value="612">612 - Personas Físicas con Actividades Empresariales y Profesionales
+                                </option>
+                                <option value="626">626 - Régimen Simplificado de Confianza (RESICO)</option>
+                            </select>
+                        </div>
+                        <span class="error-message" id="errorRegimenFiscalMsg">Este campo es obligatorio.</span>
+                    </div>
+
+                    <!-- Uso del CFDI -->
+                    <div class="form-group hidden-field" id="groupUsoCFDI">
+                        <label for="usoCFDI">Uso del CFDI <span class="required-star">*</span></label>
+                        <div class="input-wrapper disabled-wrapper" id="wrapperUsoCFDI">
+                            <i class="ri-file-text-line input-icon"></i>
+                            <select id="usoCFDI" disabled>
+                                <option value="" selected disabled>Seleccionar uso</option>
+                                <option value="G01">G01 - Adquisición de mercancías</option>
+                                <option value="G03">G03 - Gastos en general</option>
+                                <option value="P01">P01 - Por definir</option>
+                                <option value="CP01">CP01 - Pagos</option>
+                                <option value="S01">S01 - Sin efectos fiscales</option>
+                            </select>
+                        </div>
+                        <span class="error-message" id="errorUsoCFDIMsg">Este campo es obligatorio.</span>
+                    </div>
+
+                    <!-- Código Postal Fiscal -->
+                    <div class="form-group hidden-field" id="groupCPFiscal">
+                        <label for="cpFiscal">Código postal fiscal <span class="required-star">*</span></label>
+                        <div class="input-wrapper disabled-wrapper" id="wrapperCPFiscal">
+                            <i class="ri-map-pin-line input-icon"></i>
+                            <input type="text" id="cpFiscal" placeholder="5 dígitos" maxlength="5" disabled>
+                        </div>
+                        <span class="error-message" id="errorCPFiscalMsg">Este campo es obligatorio.</span>
+                    </div>
+
+                    <!-- Constancia de Situación Fiscal (PDF) -->
+                    <div class="form-group hidden-field" id="groupConstanciaPDF">
+                        <label for="constanciaPDF">Constancia de situación fiscal (PDF)</label>
+                        <div class="file-custom-container">
+                            <input type="file" id="constanciaPDF" accept=".pdf,application/pdf" disabled>
+                        </div>
+                        <span class="file-note">Archivo opcional. La carga real y su revisión se implementarán en
+                            PHP.</span>
+                        <span class="error-message" id="errorConstanciaPDFMsg">Selecciona un archivo con formato PDF
+                            válido.</span>
+                    </div>
+                </fieldset>
+                <!-- Contenedor de Términos con validación de errores -->
+                <div class="form-group full-width terms-group" id="groupTerms">
+                    <div class="terms-container">
+                        <input type="checkbox" id="validado">
+                        <label for="validado" class="inline-label">
+                            Acepto los términos y condiciones del uso de la plataforma MecaGest. <span
+                                class="required-star">*</span>
+                        </label>
+                    </div>
+                    <span class="error-message" id="errorTermsMsg">Debe aceptar términos y condiciones antes de
+                        continuar.</span>
+                </div>
+            </div>
+            <!-- BOTONERA DE NAVEGACIÓN INFERIOR DE PASOS -->
+            <div class="form-navigation-footer">
+                <button type="button" class="btn-step-prev" id="btnStepPrev" disabled>
+                    <i class="ri-arrow-left-line"></i> Anterior
+                </button>
+                <div class="right-footer-actions">
+                    <button type="button" class="btn-step-reset" id="btnStepReset">Limpiar</button>
+                    <button type="button" class="btn-step-next" id="btnStepNext">
+                        Siguiente <i class="ri-arrow-right-line"></i>
+                    </button>
+                </div>
+            </div>
+        </form>
+    </main>
+
+    <main>
+
+       <!-- <div class="info-section-title">
+            <h4><i class="ri-information-line"></i> Estos son para futuro uso, no son parte del Formulario de Registro
+                de Usuarios.</h4>
+        </div>-->
+
+        <!-- 5. SOLICITUD DE CITA -->
+        <!--<fieldset class="form-grid">
+            <legend>Solicitud de Cita:</legend>
+
+            <div class="form-group">
+                <label for="dateAppoinment">Fecha de la Cita:</label>
+                <div class="input-wrapper">
+                    <i class="ri-time-line input-icon"></i>
+                    <input type="datetime-local" id="dateAppoinment">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="locations">Elige la sucursal:</label>
+                <div class="input-wrapper">
+                    <i class="ri-store-2-line input-icon"></i>
+                    <input list="locationsList" id="locations" placeholder="Busca tu sucursal preferida...">
+                    <datalist id="locationsList">
+                        <option value="Xicotepec, Centro"></option>
+                        <option value="Xicotepec, El Tabacal"></option>
+                        <option value="San Isidro, Tierra Negra"></option>
+                        <option value="Necaxa, Canaditas"></option>
+                        <option value="Huauchinango, Petrolera 1"></option>
+                    </datalist>
+                </div>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="descriptionText">Descripción de la Cita:</label>
+                <div class="input-wrapper textarea-wrapper">
+                    <i class="ri-draft-line input-icon"></i>
+                    <textarea id="descriptionText" placeholder="Describe brevemente el motivo de la cita..."></textarea>
+                </div>
+            </div>
+        </fieldset>-->
+
+        </form>
+    </main>
+    </main>
+    <script src="./js/app.js"></script>
+    <script src="data/domicilios.js"></script>
+</body>
+
+</html>

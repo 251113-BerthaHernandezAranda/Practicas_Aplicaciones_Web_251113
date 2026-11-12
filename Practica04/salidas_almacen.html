@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MecaGest | Salidas de almacén</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="header-info">
+                <!--<h1 class="brand-title">MecaGest <span class="brand-highlight">Desktop</span></h1>-->
+                <h1 class="brand-title">MecaGest</h1>
+                <h2 class="section-title">Salidas de almacén</h2>
+                <p class="header-desc">
+                    Complete los campos para solicitar una cuenta en el sistema.
+                </p>
+                <div class="header-badges">
+                    <span class="badge">HTML5 semántico</span>
+                    <span class="badge">CSS puro</span>
+                    <span class="badge">JavaScript - Práctica 04</span>
+                </div>
+            </div>
+
+            <div class="header-card">
+                <div class="logo-box">
+                    <div class="icon-wrapper">
+                        <i class="ri-car-fill icon-car"></i>
+                        <i class="ri-settings-4-fill icon-gear"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h3>SGTM</h3>
+                        <span>SOFT4CDEV</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- El botón activo ahora es Salidas de almacén -->
+    <nav class="module-nav" aria-label="Módulos del sistema">
+        <a href="registroUsuarios.html" class="nav-pill">
+            <i class="ri-user-add-line"></i> Registro de usuarios
+        </a>
+        <a href="proximas_citas.html" class="nav-pill">
+            <i class="ri-calendar-check-line"></i> Próximas citas
+        </a>
+        <a href="configuracion.html" class="nav-pill">
+            <i class="ri-settings-3-line"></i> Configuración
+        </a>
+        <a href="salidas_almacen.html" class="nav-pill active">
+            <i class="ri-tools-line"></i> Salidas de almacén
+        </a>
+    </nav>
+
+    <section class="module-header">
+        <div>
+            <span class="module-kicker">MÓDULOS DE PRÁCTICA • MECAGEST</span>
+            <h2 class="module-title">Salidas de almacén</h2>
+            <p class="module-subtitle">Solicitud de herramientas y refacciones asociadas a órdenes de servicio, datos de
+                práctica.</p>
+        </div>
+    </section>
+
+    <main class="almacen-main-container">
+        <form id="salidasAlmacenForm" action="" method="" novalidate>
+            <fieldset class="almacen-card">
+                <legend class="sr-only">Solicitud de Herramientas para Servicio Mecánico</legend>
+
+                <!-- FILA SUPERIOR DE 4 CONTROLES EN LÍNEA -->
+                <div class="almacen-controls-row">
+
+                    <!-- 1. Categoría de recurso -->
+                    <div class="almacen-control-group">
+                        <label class="almacen-label">Categoría de recurso</label>
+                        <div class="radio-group-inline almacen-radios">
+                            <label class="radio-option">
+                                <input type="radio" id="resourceCategory" name="resourceCategory" value="refaccion"
+                                    checked>
+                                <span>Refacción</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" id="resourceTool" name="resourceCategory" value="tool">
+                                <span>Herramienta</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 2. Elige la pieza o herramienta -->
+                    <div class="almacen-control-group">
+                        <label for="selectHerramientas" class="almacen-label">Elige la pieza o herramienta</label>
+                        <div class="input-wrapper almacen-underline-input">
+                            <i class="ri-arrow-down-s-line input-icon"></i>
+                            <select id="selectHerramientas">
+                                <option value="" selected disabled>Selecciona un recurso</option>
+                                <optgroup label="Piezas de Motor">
+                                    <option value="bujia">Bujía</option>
+                                    <option value="filtro_aceite">Filtro de Aceite</option>
+                                    <option value="banda_distribucion">Banda de Distribución</option>
+                                </optgroup>
+                                <optgroup label="Piezas de Transmisión">
+                                    <option value="disco_embrague">Disco de Embrague</option>
+                                    <option value="collarin">Collarín de Embrague</option>
+                                    <option value="junta_homocinetica">Junta Homocinética</option>
+                                    <option value="semieje">Semieje de transmisión</option>
+                                </optgroup>
+                                <optgroup label="Piezas de Suspensión">
+                                    <option value="amortiguador">Amortiguador</option>
+                                    <option value="rotula">Rótula de suspensión</option>
+                                </optgroup>
+                                <optgroup label="Llaves y Herramientas Especializadas">
+                                    <option value="llave_combinada">Llave combinada</option>
+                                    <option value="llave_torx">Llave torx</option>
+                                    <option value="llave_dinamometrica">Llave dinamométrica</option>
+                                    <option value="extractor_poleas">Extractor de poleas</option>
+                                    <option value="compresor_resortes">Compresor de resortes</option>
+                                    <option value="scanner_obd2">Escáner automotriz OBD-II</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- 3. Cantidad -->
+                    <div class="almacen-control-group">
+                        <label for="toolQuantity" class="almacen-label">Cantidad</label>
+                        <div class="input-wrapper almacen-underline-input">
+                            <i class="ri-hashtag input-icon"></i>
+                            <input type="number" id="toolQuantity" min="1" max="10" value="1">
+                        </div>
+                    </div>
+
+                    <!-- 4. Acción de ejemplo (Botón) -->
+                    <div class="almacen-control-group almacen-action-col">
+                        <span class="almacen-helper-top">Acción de ejemplo</span>
+                        <button type="button" id="requestTool" class="btn-solicitar-herramienta">
+                            Solicitar herramienta
+                        </button>
+                    </div>
+
+                </div>
+
+                <!-- ENCABEZADO DE LA TABLA CON BADGE DE CONCEPTOS -->
+                <div class="almacen-table-header">
+                    <div>
+                        <h3 class="almacen-table-title">Herramientas para la orden de servicio</h3>
+                        <p class="almacen-table-subtitle">Inventario de ejemplo sin conexión a base de datos</p>
+                    </div>
+                    <span class="conceptos-badge" id="badgeConceptos">4 CONCEPTOS</span>
+                </div>
+
+                <!-- TABLA DE RECURSOS -->
+                <div class="table-container almacen-table-wrapper">
+                    <table class="custom-table almacen-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">NO.</th>
+                                <th scope="col">HERRAMIENTA</th>
+                                <th scope="col">CATEGORÍA</th>
+                                <th scope="col">CANTIDAD</th>
+                                <th scope="col">UNIDAD</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td><strong>Llave combinada</strong></td>
+                                <td>Herramienta manual</td>
+                                <td>4</td>
+                                <td>Piezas</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td><strong>Llave dinamométrica</strong></td>
+                                <td>Herramienta especializada</td>
+                                <td>2</td>
+                                <td>Piezas</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td><strong>Extractor de poleas</strong></td>
+                                <td>Herramienta especializada</td>
+                                <td>1</td>
+                                <td>Juego</td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td><strong>Llave Torx</strong></td>
+                                <td>Herramienta manual</td>
+                                <td>3</td>
+                                <td>Juegos</td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr class="total-row">
+                                <th colspan="3">Total Unidades</th>
+                                <td>10</td>
+                                <td>-</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+
+            </fieldset>
+        </form>
+    </main>
+    <script src="./js/app.js"></script>
+</body>
+
+</html>

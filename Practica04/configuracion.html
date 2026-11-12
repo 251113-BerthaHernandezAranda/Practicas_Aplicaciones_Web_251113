@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MecaGest | Configuración</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="header-info">
+                <h1 class="brand-title">MecaGest</h1>
+                <h2 class="section-title">Configuración del sistema</h2>
+                <p class="header-desc">
+                    Complete los campos para solicitar una cuenta en el sistema.
+                </p>
+                <div class="header-badges">
+                    <span class="badge">HTML5 semántico</span>
+                    <span class="badge">CSS puro</span>
+                    <span class="badge">JavaScript - Práctica 04</span>
+                </div>
+            </div>
+
+            <div class="header-card">
+                <div class="logo-box">
+                    <div class="icon-wrapper">
+                        <i class="ri-car-fill icon-car"></i>
+                        <i class="ri-settings-4-fill icon-gear"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h3>SGTM</h3>
+                        <span>SOFT4CDEV</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Barra de navegación de módulos -->
+    <nav class="module-nav" aria-label="Módulos del sistema">
+        <a href="registroUsuarios.html" class="nav-pill">
+            <i class="ri-user-add-line"></i> Registro de usuarios
+        </a>
+        <a href="proximas_citas.html" class="nav-pill">
+            <i class="ri-calendar-check-line"></i> Próximas citas
+        </a>
+        <a href="configuracion.html" class="nav-pill active">
+            <i class="ri-settings-3-line"></i> Configuración
+        </a>
+        <a href="salidas_almacen.html" class="nav-pill">
+            <i class="ri-tools-line"></i> Salidas de almacén
+        </a>
+    </nav>
+
+    <!-- Encabezado del módulo 01 -->
+    <section class="module-header config-module-header">
+        <div class="module-header-left">
+            <div>
+                <span class="module-kicker">MÓDULOS DE PRÁCTICA • MECAGEST</span>
+                <h2 class="module-title">Configuración</h2>
+                <p class="module-subtitle">Personalización de interfaz y cuenta. Los cambios permanentes se
+                    implementarán
+                    con PHP y MySQL.</p>
+            </div>
+        </div>
+    </section>
+
+    <main class="config-main-container">
+        <form id="secundarioForm" action="" method="" novalidate>
+            <div class="config-two-columns">
+
+                <!-- TARJETA IZQUIERDA: 06 CONFIGURACIÓN DE LA INTERFAZ -->
+                <fieldset class="config-card">
+                    <div class="config-card-header">
+                        <legend class="config-card-title">Configuración de la interfaz</legend>
+                    </div>
+
+                    <!-- Paleta de colores institucional -->
+                    <div class="palette-preview-box">
+                        <div class="palette-swatches">
+                            <span class="swatch" style="background-color: #0c3866;"></span>
+                            <span class="swatch" style="background-color: #1e3a8a;"></span>
+                            <span class="swatch" style="background-color: #f97316;"></span>
+                            <span class="swatch swatch-light" style="background-color: #e2e8f0;"></span>
+                        </div>
+                        <strong class="palette-title">Paleta MecaGest Desktop</strong>
+                        <span class="palette-subtitle">Azul institucional • Naranja de acento</span>
+                    </div>
+
+                    <!-- Color de la fuente -->
+                    <div class="config-inline-row">
+                        <label for="fontColor" class="config-label">Color de la fuente</label>
+                        <input type="color" id="fontColor" value="#020d3d" class="config-color-input">
+                    </div>
+
+                    <!-- Color de fondo -->
+                    <div class="config-inline-row">
+                        <label for="background" class="config-label">Color de fondo</label>
+                        <input type="color" id="background" value="#CCCCCC" class="config-color-input">
+                    </div>
+
+                    <!-- Volumen de reproducción de sonidos -->
+                    <div class="config-block-row">
+                        <label for="soundsVolume" class="config-label">Volumen de reproducción de sonidos</label>
+                        <input type="range" id="soundsVolume" min="0" max="100" value="80" class="config-range-input">
+                        <div class="range-ticks">
+                            <span>0%</span>
+                            <span>50%</span>
+                            <span>100%</span>
+                        </div>
+                        <button type="button" id="muteSounds" class="btn-mute-outline">
+                            Silenciar sonidos
+                        </button>
+                    </div>
+                </fieldset>
+
+                <!-- TARJETA DERECHA: 07 CONFIGURACIÓN DE MI CUENTA -->
+                <fieldset class="config-card">
+                    <div class="config-card-header">
+                        <legend class="config-card-title">Configuración de mi cuenta</legend>
+                    </div>
+
+                    <!-- Banner de Perfil MG -->
+                    <div class="profile-summary-box">
+                        <div class="profile-avatar-mg">MG</div>
+                        <div class="profile-summary-info">
+                            <strong>Perfil de MecaGest</strong>
+                            <span>Personalización de cuenta</span>
+                        </div>
+                    </div>
+
+                    <!-- Foto de perfil -->
+                    <div class="config-block-row">
+                        <label for="userPhoto" class="config-label">Foto de perfil</label>
+                        <div class="file-box-wrapper">
+                            <input type="file" id="userPhoto" accept="image/*">
+                        </div>
+                        <span class="config-helper-text">Formatos de imagen admitidos por el navegador.</span>
+                    </div>
+
+                    <!-- Botón gráfico (input: image) -->
+                    <div class="config-block-row">
+                        <div class="label-with-tag">
+                            <label for="buttonNext" class="config-label">Botón gráfico</label>
+                            <code class="html-tag-pill">input: image</code>
+                        </div>
+                        <div class="graphic-btn-container">
+                            <input type="image" id="buttonNext"
+                                src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='54' viewBox='0 0 220 54'><rect x='2' y='2' width='216' height='50' rx='12' fill='%230c3866' stroke='%23f97316' stroke-width='3'/><text x='110' y='33' font-family='sans-serif' font-size='16' font-weight='bold' fill='%23ffffff' text-anchor='middle'>SIGUIENTE →</text></svg>"
+                                alt="Siguiente" class="graphic-submit-img" disabled>
+                        </div>
+                        <span class="config-helper-text">Control deshabilitado: el envío gráfico se conectará en clases
+                            posteriores.</span>
+                    </div>
+
+                    <!-- Campo oculto (input: hidden) -->
+                    <div class="config-block-row">
+                        <input type="hidden" id="userIdPerfil" value="25XXXX">
+                        <p class="config-helper-text">
+                            <code class="html-tag-pill">input: hidden</code> — identificador de ejemplo presente en el
+                            código HTML, pero no visible en pantalla.
+                        </p>
+                    </div>
+
+                    <!-- Botón de envío (input: submit) -->
+                    <div class="config-block-row no-border">
+                        <div class="label-with-tag">
+                            <label for="btnSubmitConfig" class="config-label">Botón de envío</label>
+                            <code class="html-tag-pill">input: submit</code>
+                        </div>
+                        <input type="submit" id="btnSubmitConfig" value="Guardar configuración"
+                            class="btn-submit-primary">
+                    </div>
+                </fieldset>
+
+            </div>
+        </form>
+    </main>
+
+    <script src="./js/app.js"></script>
+</body>
+
+</html>
