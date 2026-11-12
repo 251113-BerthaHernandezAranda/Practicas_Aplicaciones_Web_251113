@@ -100,12 +100,27 @@ document.addEventListener("DOMContentLoaded", () => {
     const inputConstanciaPDF = document.getElementById("constanciaPDF");
     const groupConstanciaPDF = document.getElementById("groupConstanciaPDF");
 
+    // FILTRADO DE CITAS POR MES (proximas_citas.html)
+    const filtroMes = document.getElementById("filtroMes");
+    const filtroSemana = document.getElementById("filtroSemana");
+    const radioMes = document.getElementById("appointmentByMonth");
+    const radioSemana = document.getElementById("appointmentByWeek");
+    const btnVerCitas = document.getElementById("verCitas");
+    const tbodyCitas = document.querySelector(".custom-table tbody");
+
+    // AGREGAR RECURSOS A LA TABLA (salidas_almacen.html)
+    const btnRequestTool = document.getElementById("requestTool");
+    const selectHerramientas = document.getElementById("selectHerramientas");
+    const inputToolQuantity = document.getElementById("toolQuantity");
+    const radioRefaccion = document.getElementById("resourceCategory");
+    const tablaAlmacenBody = document.querySelector(".almacen-table tbody");
+    const totalUnidadesCell = document.querySelector(".almacen-table tfoot .total-row td");
+    const badgeConceptos = document.getElementById("badgeConceptos");
+
     let currentStep = 1;
     const totalSteps = formSteps.length;
 
     // ACTIVACIÓN DINÁMICA DE CAMPOS DE FACTURACIÓN
-    // ACTIVACIÓN DINÁMICA DE CAMPOS DE FACTURACIÓN
-    // ==========================================
     if (checkFacturacion) {
         checkFacturacion.addEventListener("change", () => {
             const enabled = checkFacturacion.checked;
@@ -851,5 +866,215 @@ document.addEventListener("DOMContentLoaded", () => {
             previewText.style.display = "block";
         }
         if (fileInfoContainer) fileInfoContainer.style.display = "none";
+    }
+
+    if (filtroMes && tbodyCitas) {
+        const mesesMap = {
+            enero: "01",
+            febrero: "02",
+            marzo: "03",
+            abril: "04",
+            mayo: "05",
+            junio: "06",
+            julio: "07",
+            agosto: "08",
+            septiembre: "09",
+            octubre: "10",
+            noviembre: "11",
+            diciembre: "12"
+        };
+
+        // Convierte "10 de Octubre de 2026" -> "2026-10"
+        function obtenerAnioMesDeTexto(textoFecha) {
+            const match = textoFecha
+                .toLowerCase()
+                .trim()
+                .match(/(\d{1,2})\s+de\s+([a-záéíóú]+)\s+de\s+(\d{4})/);
+
+            if (!match) return "";
+            const mesNumero = mesesMap[match[2]];
+            const anio = match[3];
+            return mesNumero ? `${anio}-${mesNumero}` : "";
+        }
+
+        // Fila informativa cuando no hay coincidencias
+        const filaSinResultados = document.createElement("tr");
+        filaSinResultados.id = "filaSinResultados";
+        filaSinResultados.style.display = "none";
+        filaSinResultados.innerHTML = `
+            <td colspan="5" style="text-align: center; padding: 1.2rem; color: #64748b;">
+                No hay citas programadas para el mes seleccionado.
+            </td>
+        `;
+        tbodyCitas.appendChild(filaSinResultados);
+
+        function filtrarTablaPorMes() {
+            const mesSeleccionado = filtroMes.value; // Ej: "2026-10" o ""
+            const filas = tbodyCitas.querySelectorAll("tr:not(#filaSinResultados)");
+            let coincidencias = 0;
+
+            filas.forEach(fila => {
+                // La columna 4 (índice 3) contiene "Fecha Programada"
+                const celdaFecha = fila.cells[3];
+                if (!celdaFecha) return;
+
+                const anioMesFila = obtenerAnioMesDeTexto(celdaFecha.textContent);
+
+                // Si no hay mes seleccionado o coincide con la fila, se muestra
+                if (!mesSeleccionado || anioMesFila === mesSeleccionado) {
+                    fila.style.display = "";
+                    coincidencias++;
+                } else {
+                    fila.style.display = "none";
+                }
+            });
+
+            filaSinResultados.style.display = coincidencias === 0 ? "" : "none";
+        }
+
+        // Filtrar automáticamente al elegir/borrar un mes y al pulsar "Ver Citas"
+        filtroMes.addEventListener("change", filtrarTablaPorMes);
+        if (btnVerCitas) {
+            btnVerCitas.addEventListener("click", filtrarTablaPorMes);
+        }
+
+        // Habilitar/deshabilitar inputs según el radio seleccionado (Mes / Semana)
+        if (radioMes && radioSemana && filtroSemana) {
+            const toggleFiltros = () => {
+                const porMes = radioMes.checked;
+                filtroMes.disabled = !porMes;
+                filtroMes.closest(".input-wrapper")?.classList.toggle("disabled-wrapper", !porMes);
+
+                filtroSemana.disabled = porMes;
+                filtroSemana.closest(".input-wrapper")?.classList.toggle("disabled-wrapper", porMes);
+            };
+
+            radioMes.addEventListener("change", toggleFiltros);
+            radioSemana.addEventListener("change", toggleFiltros);
+        }
+    }
+
+    // ==========================================
+    // APLICAR COLOR DE FUENTE Y FONDO (configuracion.html)
+    // ==========================================
+    const inputFontColor = document.getElementById("fontColor");
+    const inputBackground = document.getElementById("background");
+
+    // 1. Cambiar el color de fondo de la página
+    if (inputBackground) {
+        inputBackground.addEventListener("input", (e) => {
+            document.body.style.backgroundColor = e.target.value;
+        });
+    }
+
+    // 2. Cambiar el color de la fuente en el contenido principal
+    if (inputFontColor) {
+        inputFontColor.addEventListener("input", (e) => {
+            const nuevoColor = e.target.value;
+            document.body.style.color = nuevoColor;
+
+            // Sobrescribir los textos de la interfaz que tienen color fijo en styles.css
+            // sin afectar el texto blanco del encabezado azul ni los botones activos
+            const textos = document.querySelectorAll(
+                ".module-header h2, .module-header p, .module-header span:not(.module-number-badge), " +
+                "main legend, main label, main p, main strong, main span:not(.section-badge):not(.swatch)"
+            );
+
+            textos.forEach((elemento) => {
+                elemento.style.color = nuevoColor;
+            });
+        });
+    }
+
+    if (btnRequestTool && selectHerramientas && inputToolQuantity && tablaAlmacenBody) {
+        // Recalcula el total de unidades y actualiza el contador de conceptos
+        function actualizarTotalesAlmacen() {
+            const filas = tablaAlmacenBody.querySelectorAll("tr");
+            let sumaUnidades = 0;
+
+            filas.forEach((fila, index) => {
+                if (fila.cells[0]) {
+                    fila.cells[0].textContent = index + 1;
+                }
+                const cantidadFila = parseInt(fila.cells[3]?.textContent, 10) || 0;
+                sumaUnidades += cantidadFila;
+            });
+
+            if (totalUnidadesCell) {
+                totalUnidadesCell.textContent = sumaUnidades;
+            }
+
+            if (badgeConceptos) {
+                const totalConceptos = filas.length;
+                badgeConceptos.textContent = `${totalConceptos} ${totalConceptos === 1 ? "CONCEPTO" : "CONCEPTOS"}`;
+            }
+        }
+
+        // Limpiar marca de error al modificar los campos
+        selectHerramientas.addEventListener("change", () => {
+            selectHerramientas.closest(".almacen-underline-input")?.classList.remove("input-error");
+        });
+
+        inputToolQuantity.addEventListener("input", () => {
+            inputToolQuantity.closest(".almacen-underline-input")?.classList.remove("input-error");
+        });
+
+        btnRequestTool.addEventListener("click", () => {
+            const valorSeleccionado = selectHerramientas.value;
+            const opcionSeleccionada = selectHerramientas.options[selectHerramientas.selectedIndex];
+            const cantidad = parseInt(inputToolQuantity.value, 10);
+
+            const wrapperSelect = selectHerramientas.closest(".almacen-underline-input");
+            const wrapperCantidad = inputToolQuantity.closest(".almacen-underline-input");
+            let esValido = true;
+
+            // 1. Validar que se haya seleccionado una pieza o herramienta
+            if (!valorSeleccionado) {
+                wrapperSelect?.classList.add("input-error");
+                selectHerramientas.focus();
+                esValido = false;
+            } else {
+                wrapperSelect?.classList.remove("input-error");
+            }
+
+            // 2. Validar que la cantidad sea válida (mínimo 1)
+            if (isNaN(cantidad) || cantidad < 1) {
+                wrapperCantidad?.classList.add("input-error");
+                if (esValido) inputToolQuantity.focus();
+                esValido = false;
+            } else {
+                wrapperCantidad?.classList.remove("input-error");
+            }
+
+            if (!esValido) return;
+
+            // 3. Obtener datos del recurso elegido
+            const nombreRecurso = opcionSeleccionada.textContent.trim();
+            const grupoOpt = opcionSeleccionada.parentElement;
+            const tipoRadio = radioRefaccion && radioRefaccion.checked ? "Refacción" : "Herramienta";
+            const categoriaTexto = grupoOpt && grupoOpt.tagName === "OPTGROUP"
+                ? `${tipoRadio} (${grupoOpt.label})`
+                : tipoRadio;
+            const unidadTexto = cantidad === 1 ? "Pieza" : "Piezas";
+
+            // 4. Crear la fila y agregarla al cuerpo de la tabla
+            const nuevaFila = document.createElement("tr");
+            const numeroFila = tablaAlmacenBody.querySelectorAll("tr").length + 1;
+
+            nuevaFila.innerHTML = `
+                <td>${numeroFila}</td>
+                <td><strong>${nombreRecurso}</strong></td>
+                <td>${categoriaTexto}</td>
+                <td>${cantidad}</td>
+                <td>${unidadTexto}</td>
+            `;
+
+            tablaAlmacenBody.appendChild(nuevaFila);
+
+            // 5. Actualizar totales y restablecer los controles
+            actualizarTotalesAlmacen();
+            selectHerramientas.selectedIndex = 0;
+            inputToolQuantity.value = 1;
+        });
     }
 });

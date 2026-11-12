@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MecaGest | Próximas citas</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="header-info">
+                <!--<h1 class="brand-title">MecaGest <span class="brand-highlight">Desktop</span></h1>-->
+                <h1 class="brand-title">MecaGest</h1>
+                <h2 class="section-title">Registro de próximas citas</h2>
+                <p class="header-desc">
+                    Complete los campos para solicitar una cuenta en el sistema.
+                </p>
+                <div class="header-badges">
+                    <span class="badge">HTML5 semántico</span>
+                    <span class="badge">CSS puro</span>
+                    <span class="badge">JavaScript - Práctica 04</span>
+                </div>
+            </div>
+
+            <div class="header-card">
+                <div class="logo-box">
+                    <div class="icon-wrapper">
+                        <i class="ri-car-fill icon-car"></i>
+                        <i class="ri-settings-4-fill icon-gear"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h3>SGTM</h3>
+                        <span>SOFT4CDEV</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- El botón activo ahora es Próximas citas -->
+    <nav class="module-nav" aria-label="Módulos del sistema">
+        <a href="registroUsuarios.html" class="nav-pill">
+            <i class="ri-user-add-line"></i> Registro de usuarios
+        </a>
+        <a href="proximas_citas.html" class="nav-pill active">
+            <i class="ri-calendar-check-line"></i> Próximas citas
+        </a>
+        <a href="configuracion.html" class="nav-pill">
+            <i class="ri-settings-3-line"></i> Configuración
+        </a>
+        <a href="salidas_almacen.html" class="nav-pill">
+            <i class="ri-tools-line"></i> Salidas de almacén
+        </a>
+    </nav>
+
+    <section class="module-header">
+        <div>
+            <span class="module-kicker">MÓDULOS DE PRÁCTICA • MECAGEST</span>
+            <h2 class="module-title">Próximas citas</h2>
+            <p class="module-subtitle">Consulta de citas de ejemplo y solicitud de una nueva cita. Información de
+                demostración sin base de datos.</p>
+        </div>
+        <span class="module-tech-tag">HTML • CSS • JS</span>
+    </section>
+
+    <main>
+        <!-- Contenido específico de Próximas citas -->
+        <form id="secundarioForm" action="" method="" novalidate>
+
+            <!-- 1. VISUALIZACIÓN DE CITAS -->
+            <fieldset>
+                <legend>Visualización de Citas por:</legend>
+                <div class="form-grid-4">
+                    <div class="form-group">
+                        <label>Filtrar citas por:</label>
+                        <div class="radio-group-inline">
+                            <label class="radio-option">
+                                <input type="radio" value="Month" name="appoinmentFilter" id="appointmentByMonth"
+                                    checked>
+                                <span>Mes</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" value="Week" name="appoinmentFilter" id="appointmentByWeek">
+                                <span>Semana</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="filtroMes">Seleccionar Mes:</label>
+                        <div class="input-wrapper">
+                            <i class="ri-calendar-event-line input-icon"></i>
+                            <input type="month" id="filtroMes">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="filtroSemana">Seleccionar Semana:</label>
+                        <div class="input-wrapper disabled-wrapper">
+                            <i class="ri-calendar-check-line input-icon"></i>
+                            <input type="week" id="filtroSemana" disabled>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <button type="button" id="verCitas" class="btn-action">
+                            <i class="ri-search-eye-line"></i> Ver Citas
+                        </button>
+                    </div>
+                </div>
+
+
+                <div class="form-group full-width">
+                    <h4 class="sub-table-title">Citas programadas:</h4>
+                    <div class="table-container">
+                        <table class="custom-table">
+                            <thead>
+                                <tr>
+                                    <th>No.</th>
+                                    <th>Nombre</th>
+                                    <th>Descripción</th>
+                                    <th>Fecha Programada</th>
+                                    <th>Estatus Actual</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1.</td>
+                                    <td>Cita de entrega de unidad reparada con el cliente: Mauricio Mejía, Unidad:
+                                        Volkswagen, Jetta 2020</td>
+                                    <td>Se realizó un cambio de bujías, la unidad está lista para entrega.</td>
+                                    <td>10 de Octubre de 2026</td>
+                                    <td><span class="status-badge status-done">Atendida</span></td>
+                                </tr>
+                                <tr>
+                                    <td>2.</td>
+                                    <td>Cita de valoración con el cliente: Bertha Hdz Aranda, Unidad: Renault, Duster
+                                        2022</td>
+                                    <td>El cliente solicita una revisión del cuerpo de aceleración para posible
+                                        mantenimiento correctivo.</td>
+                                    <td>11 de Noviembre de 2026</td>
+                                    <td><span class="status-badge status-pending">Programada</span></td>
+                                </tr>
+                                <tr>
+                                    <td>3.</td>
+                                    <td>Cita de valoración con el cliente: Mauricio Mejía, Unidad: Volkswagen, Jetta
+                                        2020</td>
+                                    <td>A la unidad se le hicieron cambio de bujías, pero el cliente reporta un sonido
+                                        extraño.</td>
+                                    <td>17 de Octubre de 2026</td>
+                                    <td><span class="status-badge status-pending">Programada</span></td>
+                                </tr>
+                                <tr>
+                                    <td>4.</td>
+                                    <td>Cita de valoración con la cliente: Alejandra Romero, Unidad: Toyota, Hilux 2012
+                                    </td>
+                                    <td>El cliente solicita una revisión del cuerpo de aceleración para posible
+                                        mantenimiento correctivo.</td>
+                                    <td>16 de Septiembre de 2026</td>
+                                    <td><span class="status-badge status-canceled">Cancelada</span></td>
+                                </tr>
+                                <tr>
+                                    <td>5.</td>
+                                    <td>Cita de valoración con la cliente: Alejandra Romero, Unidad: Toyota, Hilux 2012
+                                    </td>
+                                    <td>El cliente solicita una revisión del cuerpo de aceleración para posible
+                                        mantenimiento correctivo.</td>
+                                    <td>20 de Octubre de 2026</td>
+                                    <td><span class="status-badge status-rescheduled">Reprogramada</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </fieldset>
+        </form>
+    </main>
+    <script src="./js/app.js"></script>
+</body>
+
+</html>

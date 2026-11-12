@@ -41,6 +41,32 @@
         </div>
     </header>
 
+    <!-- BARRA DE NAVEGACIÓN DE 4 BOTONES -->
+    <nav class="module-nav" aria-label="Módulos del sistema">
+        <a href="registroUsuarios.html" class="nav-pill active">
+            <i class="ri-user-add-line"></i> Registro de usuarios
+        </a>
+        <a href="proximas_citas.html" class="nav-pill">
+            <i class="ri-calendar-check-line"></i> Próximas citas
+        </a>
+        <a href="configuracion.html" class="nav-pill">
+            <i class="ri-settings-3-line"></i> Configuración
+        </a>
+        <a href="salidas_almacen.html" class="nav-pill">
+            <i class="ri-tools-line"></i> Salidas de almacén
+        </a>
+    </nav>
+
+    <!-- TÍTULO DEL MÓDULO ACTIVO -->
+    <section class="module-header">
+        <div>
+            <span class="module-kicker">MÓDULOS DE PRÁCTICA • MECAGEST</span>
+            <h2 class="module-title">Registro de usuarios</h2>
+            <p class="module-subtitle">Completa los 5 pasos del formulario con validaciones en tiempo real.</p>
+        </div>
+        <span class="module-tech-tag">HTML • CSS • JS</span>
+    </section>
+
     <main>
         <form id="registroForm" action="" method="" novalidate>
             <!-- LÍNEA DE PROGRESO DE PASOS -->
@@ -516,349 +542,63 @@
                 de Usuarios.</h4>
         </div>
 
-        <form id="secundarioForm" action="" method="" novalidate>
+        <!-- 4. DATOS FISCALES -->
+        <fieldset class="form-grid">
+            <legend>Datos Fiscales:</legend>
 
-            <!-- 1. VISUALIZACIÓN DE CITAS -->
-            <fieldset>
-                <legend>Visualización de Citas por:</legend>
-                <div class="form-grid-4">
-                    <div class="form-group">
-                        <label>Filtrar citas por:</label>
-                        <div class="radio-group-inline">
-                            <label class="radio-option">
-                                <input type="radio" value="Month" name="appoinmentFilter" id="appointmentByMonth"
-                                    checked>
-                                <span>Mes</span>
-                            </label>
-                            <label class="radio-option">
-                                <input type="radio" value="Week" name="appoinmentFilter" id="appointmentByWeek">
-                                <span>Semana</span>
-                            </label>
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="filtroMes">Seleccionar Mes:</label>
-                        <div class="input-wrapper">
-                            <i class="ri-calendar-event-line input-icon"></i>
-                            <input type="month" id="filtroMes">
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="filtroSemana">Seleccionar Semana:</label>
-                        <div class="input-wrapper disabled-wrapper">
-                            <i class="ri-calendar-check-line input-icon"></i>
-                            <input type="week" id="filtroSemana" disabled>
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <button type="button" id="verCitas" class="btn-action">
-                            <i class="ri-search-eye-line"></i> Ver Citas
-                        </button>
-                    </div>
+            <div class="form-group">
+                <label for="rfc">Registro Federal de Causantes (RFC):</label>
+                <div class="input-wrapper">
+                    <i class="ri-file-paper-2-line input-icon"></i>
+                    <input type="text" id="rfc" maxlength="13" placeholder="HEABXXXXXXXX">
                 </div>
+            </div>
 
-
-                <div class="form-group full-width">
-                    <h4 class="sub-table-title">Citas programadas:</h4>
-                    <div class="table-container">
-                        <table class="custom-table">
-                            <thead>
-                                <tr>
-                                    <th>No.</th>
-                                    <th>Nombre</th>
-                                    <th>Descripción</th>
-                                    <th>Fecha Programada</th>
-                                    <th>Estatus Actual</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>1.</td>
-                                    <td>Cita de entrega de unidad reparada con el cliente: Mauricio Mejía, Unidad:
-                                        Volkswagen, Jetta 2020</td>
-                                    <td>Se realizó un cambio de bujías, la unidad está lista para entrega.</td>
-                                    <td>10 de Octubre de 2026</td>
-                                    <td><span class="status-badge status-done">Atendida</span></td>
-                                </tr>
-                                <tr>
-                                    <td>2.</td>
-                                    <td>Cita de valoración con el cliente: Bertha Hdz Aranda, Unidad: Renault, Duster
-                                        2022</td>
-                                    <td>El cliente solicita una revisión del cuerpo de aceleración para posible
-                                        mantenimiento correctivo.</td>
-                                    <td>16 de Octubre de 2026</td>
-                                    <td><span class="status-badge status-pending">Programada</span></td>
-                                </tr>
-                                <tr>
-                                    <td>3.</td>
-                                    <td>Cita de valoración con el cliente: Mauricio Mejía, Unidad: Volkswagen, Jetta
-                                        2020</td>
-                                    <td>A la unidad se le hicieron cambio de bujías, pero el cliente reporta un sonido
-                                        extraño.</td>
-                                    <td>17 de Octubre de 2026</td>
-                                    <td><span class="status-badge status-pending">Programada</span></td>
-                                </tr>
-                                <tr>
-                                    <td>4.</td>
-                                    <td>Cita de valoración con la cliente: Alejandra Romero, Unidad: Toyota, Hilux 2012
-                                    </td>
-                                    <td>El cliente solicita una revisión del cuerpo de aceleración para posible
-                                        mantenimiento correctivo.</td>
-                                    <td>16 de Octubre de 2026</td>
-                                    <td><span class="status-badge status-canceled">Cancelada</span></td>
-                                </tr>
-                                <tr>
-                                    <td>5.</td>
-                                    <td>Cita de valoración con la cliente: Alejandra Romero, Unidad: Toyota, Hilux 2012
-                                    </td>
-                                    <td>El cliente solicita una revisión del cuerpo de aceleración para posible
-                                        mantenimiento correctivo.</td>
-                                    <td>20 de Octubre de 2026</td>
-                                    <td><span class="status-badge status-rescheduled">Reprogramada</span></td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
+            <div class="form-group">
+                <label for="fiscalSituation">Constancia de Situación Fiscal:</label>
+                <div class="input-wrapper">
+                    <i class="ri-file-pdf-2-line input-icon"></i>
+                    <input type="file" id="fiscalSituation" accept=".pdf">
                 </div>
-            </fieldset>
+                <input type="hidden" id="userIdFiscal" value="25XXXX">
+            </div>
+        </fieldset>
 
-            <!-- 2. CONFIGURACIONES DE LA INTERFAZ -->
-            <fieldset class="form-grid">
-                <legend>Configuraciones de la Interfaz:</legend>
+        <!-- 5. SOLICITUD DE CITA -->
+        <fieldset class="form-grid">
+            <legend>Solicitud de Cita:</legend>
 
-                <div class="form-group">
-                    <label for="fontColor">Color de la fuente</label>
-                    <div class="input-wrapper color-wrapper">
-                        <i class="ri-palette-line input-icon"></i>
-                        <input type="color" id="fontColor" value="#020d3d">
-                    </div>
+            <div class="form-group">
+                <label for="dateAppoinment">Fecha de la Cita:</label>
+                <div class="input-wrapper">
+                    <i class="ri-time-line input-icon"></i>
+                    <input type="datetime-local" id="dateAppoinment">
                 </div>
+            </div>
 
-                <div class="form-group">
-                    <label for="background">Color de Fondo</label>
-                    <div class="input-wrapper color-wrapper">
-                        <i class="ri-contrast-2-line input-icon"></i>
-                        <input type="color" id="background" value="#CCCCCC">
-                    </div>
+            <div class="form-group">
+                <label for="locations">Elige la sucursal:</label>
+                <div class="input-wrapper">
+                    <i class="ri-store-2-line input-icon"></i>
+                    <input list="locationsList" id="locations" placeholder="Busca tu sucursal preferida...">
+                    <datalist id="locationsList">
+                        <option value="Xicotepec, Centro"></option>
+                        <option value="Xicotepec, El Tabacal"></option>
+                        <option value="San Isidro, Tierra Negra"></option>
+                        <option value="Necaxa, Canaditas"></option>
+                        <option value="Huauchinango, Petrolera 1"></option>
+                    </datalist>
                 </div>
+            </div>
 
-                <div class="form-group full-width">
-                    <label for="soundsVolume">Volumen de reproducción de Sonidos</label>
-                    <div class="range-container">
-                        <i class="ri-volume-down-line input-icon"></i>
-                        <input type="range" id="soundsVolume" min="0" max="100" value="80">
-                        <i class="ri-volume-up-line input-icon"></i>
-                        <button type="button" id="muteSounds" class="btn-secondary">
-                            <i class="ri-volume-mute-line"></i> Silenciar Sonidos
-                        </button>
-                    </div>
+            <div class="form-group full-width">
+                <label for="descriptionText">Descripción de la Cita:</label>
+                <div class="input-wrapper textarea-wrapper">
+                    <i class="ri-draft-line input-icon"></i>
+                    <textarea id="descriptionText" placeholder="Describe brevemente el motivo de la cita..."></textarea>
                 </div>
-            </fieldset>
-
-            <!-- 3. CONFIGURACIÓN DE MI CUENTA/PERFIL -->
-            <fieldset class="form-grid">
-                <legend>Configuración de Mi Cuenta/Perfil:</legend>
-
-                <div class="form-group">
-                    <label for="userPhoto">Foto de Perfil</label>
-                    <div class="input-wrapper">
-                        <i class="ri-image-add-line input-icon"></i>
-                        <input type="file" id="userPhoto" accept="image/*">
-                    </div>
-                </div>
-
-                <div class="form-group image-button-group">
-                    <label>Navegación</label>
-                    <div class="next-btn-wrapper">
-                        <input type="image" id="buttonNext" src="assets/images/next.gif" alt="Siguiente" width="45"
-                            height="45">
-                        <span>Continuar</span>
-                    </div>
-                    <input type="hidden" id="userIdPerfil" value="25XXXX">
-                </div>
-            </fieldset>
-
-            <!-- 4. DATOS FISCALES -->
-            <fieldset class="form-grid">
-                <legend>Datos Fiscales:</legend>
-
-                <div class="form-group">
-                    <label for="rfc">Registro Federal de Causantes (RFC):</label>
-                    <div class="input-wrapper">
-                        <i class="ri-file-paper-2-line input-icon"></i>
-                        <input type="text" id="rfc" maxlength="13" placeholder="HEABXXXXXXXX">
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label for="fiscalSituation">Constancia de Situación Fiscal:</label>
-                    <div class="input-wrapper">
-                        <i class="ri-file-pdf-2-line input-icon"></i>
-                        <input type="file" id="fiscalSituation" accept=".pdf">
-                    </div>
-                    <input type="hidden" id="userIdFiscal" value="25XXXX">
-                </div>
-            </fieldset>
-
-            <!-- 5. SOLICITUD DE CITA -->
-            <fieldset class="form-grid">
-                <legend>Solicitud de Cita:</legend>
-
-                <div class="form-group">
-                    <label for="dateAppoinment">Fecha de la Cita:</label>
-                    <div class="input-wrapper">
-                        <i class="ri-time-line input-icon"></i>
-                        <input type="datetime-local" id="dateAppoinment">
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label for="locations">Elige la sucursal:</label>
-                    <div class="input-wrapper">
-                        <i class="ri-store-2-line input-icon"></i>
-                        <input list="locationsList" id="locations" placeholder="Busca tu sucursal preferida...">
-                        <datalist id="locationsList">
-                            <option value="Xicotepec, Centro"></option>
-                            <option value="Xicotepec, El Tabacal"></option>
-                            <option value="San Isidro, Tierra Negra"></option>
-                            <option value="Necaxa, Canaditas"></option>
-                            <option value="Huauchinango, Petrolera 1"></option>
-                        </datalist>
-                    </div>
-                </div>
-
-                <div class="form-group full-width">
-                    <label for="descriptionText">Descripción de la Cita:</label>
-                    <div class="input-wrapper textarea-wrapper">
-                        <i class="ri-draft-line input-icon"></i>
-                        <textarea id="descriptionText"
-                            placeholder="Describe brevemente el motivo de la cita..."></textarea>
-                    </div>
-                </div>
-            </fieldset>
-
-            <!-- 6. SOLICITUD DE HERRAMIENTAS -->
-            <fieldset class="form-grid">
-                <legend>Solicitud de Herramientas para Servicio Mecánico:</legend>
-
-                <div class="form-group full-width">
-                    <label>Categoría de recurso:</label>
-                    <div class="radio-group-inline">
-                        <label class="radio-option">
-                            <input type="radio" id="resourceCategory" name="resourceCategory" value="refaccion">
-                            <span>Refacción</span>
-                        </label>
-                        <label class="radio-option">
-                            <input type="radio" id="resourceTool" name="resourceCategory" value="tool" checked>
-                            <span>Herramienta</span>
-                        </label>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label for="selectHerramientas">Seleccionar Recurso:</label>
-                    <div class="input-wrapper">
-                        <i class="ri-tools-line input-icon"></i>
-                        <select id="selectHerramientas">
-                            <optgroup label="Piezas de Motor">
-                                <option value="bujia">Bujía</option>
-                                <option value="filtro_aceite">Filtro de Aceite</option>
-                                <option value="banda_distribucion">Banda de Distribución</option>
-                            </optgroup>
-                            <optgroup label="Piezas de Transmisión">
-                                <option value="disco_embrague">Disco de Embrague</option>
-                                <option value="collarin">Collarín de Embrague</option>
-                                <option value="junta_homocinetica">Junta Homocinética</option>
-                                <option value="semieje">Semieje de transmisión</option>
-                            </optgroup>
-                            <optgroup label="Piezas de Suspensión">
-                                <option value="amortiguador">Amortiguador</option>
-                                <option value="rotula">Rótula de suspensión</option>
-                            </optgroup>
-                            <optgroup label="Llaves y Herramientas Especializadas">
-                                <option value="llave_combinada">Llave combinada</option>
-                                <option value="llave_torx">Llave torx</option>
-                                <option value="llave_dinamometrica">Llave dinamométrica</option>
-                                <option value="extractor_poleas">Extractor de poleas</option>
-                                <option value="compresor_resortes">Compresor de resortes</option>
-                                <option value="scanner_obd2">Escáner automotriz OBD-II</option>
-                            </optgroup>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label for="toolQuantity">Cantidad:</label>
-                    <div class="input-wrapper">
-                        <i class="ri-hashtag input-icon"></i>
-                        <input type="number" id="toolQuantity" min="1" max="10" value="1">
-                    </div>
-                </div>
-
-                <div class="form-group full-width">
-                    <button type="button" id="requestTool" class="btn-action">
-                        <i class="ri-add-circle-line"></i> Solicitar Herramienta
-                    </button>
-                </div>
-
-                <div class="form-group full-width">
-                    <h4 class="sub-table-title">Herramientas para la orden de servicio:</h4>
-                    <div class="table-container">
-                        <table class="custom-table">
-                            <thead>
-                                <tr>
-                                    <th scope="col">No.</th>
-                                    <th scope="col">Herramienta</th>
-                                    <th scope="col">Categoría</th>
-                                    <th scope="col">Cantidad</th>
-                                    <th scope="col">Unidad</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>1.</td>
-                                    <td>Llave combinada</td>
-                                    <td>Herramienta manual</td>
-                                    <td>4</td>
-                                    <td>Piezas</td>
-                                </tr>
-                                <tr>
-                                    <td>2.</td>
-                                    <td>Llave dinamométrica</td>
-                                    <td>Herramienta especializada</td>
-                                    <td>2</td>
-                                    <td>Piezas</td>
-                                </tr>
-                                <tr>
-                                    <td>3.</td>
-                                    <td>Extractor de poleas</td>
-                                    <td>Herramienta especializada</td>
-                                    <td>2</td>
-                                    <td>Piezas</td>
-                                </tr>
-                                <tr>
-                                    <td>4.</td>
-                                    <td>Llave Torx</td>
-                                    <td>Herramienta manual</td>
-                                    <td>3</td>
-                                    <td>Juegos</td>
-                                </tr>
-                            </tbody>
-                            <tfoot>
-                                <tr class="total-row">
-                                    <th colspan="3">Total Unidades</th>
-                                    <td>11</td>
-                                    <td>-</td>
-                                </tr>
-                            </tfoot>
-                        </table>
-                    </div>
-                </div>
-
-            </fieldset>
+            </div>
+        </fieldset>
 
         </form>
     </main>
